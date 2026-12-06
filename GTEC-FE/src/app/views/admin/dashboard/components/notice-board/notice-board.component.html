@@ -1,0 +1,46 @@
+<div class="card shadow h-100">
+  <div class="card-header border-bottom p-4">
+    <h5 class="card-header-title">Dernières Inscriptions</h5>
+  </div>
+
+  <div class="card-body p-4">
+    <ngx-simplebar class="custom-scrollbar h-300px">
+      @for (item of inscriptions; track $index; let last = $last) {
+        <div class="d-flex justify-content-between position-relative">
+          <div class="d-sm-flex">
+            <!--   <div class="icon-lg bg-opacity-10 rounded-2 flex-shrink-0">
+              <i class="fs-5"></i>
+            </div> -->
+
+            <div class="ms-0 ms-sm-3 mt-2 mt-sm-0">
+              <h6 class="mb-0">
+                <a [routerLink]="" class="stretched-link"
+                  >{{ item.firstName + ' ' + item.lastName }}
+                </a>
+              </h6>
+              <p class="mb-0">{{ item.enrolledCourse }}</p>
+              <span class="small">{{ item.inscriptionDate | date }}</span>
+            </div>
+          </div>
+        </div>
+        @if (!last) {
+          <hr />
+        }
+      }
+    </ngx-simplebar>
+  </div>
+
+  <div class="card-footer border-top">
+    <div class="alert alert-success d-flex align-items-center mb-0 py-2">
+      <div class="ms-auto">
+        <a
+          [routerLink]="'/admin/student-list'"
+          class="btn btn-sm btn-success-soft mb-0"
+          href="javascript:void();"
+        >
+          Voir tout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<app-menu
+  navClassName="container"
+  menuClassName="mx-auto"
+  [showLanguage]="true"
+  [showThemeSwitcher]="true"
+/>
+
+<!-- ===================== CART NOT EMPTY ===================== -->
+<main *ngIf="!isCartEmpty">
+  <!-- Page Banner -->
+  <cart-banner />
+
+  <!-- Page content -->
+  <section class="pt-5">
+    <div class="container">
+      <div class="row g-4 g-sm-5">
+        <div class="col-lg-8 mb-4 mb-sm-0">
+          <cart-items (totalEvent)="getTotal($event)" />
+        </div>
+
+        <div class="col-lg-4">
+          <cart-total [total]="total" />
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== CART EMPTY ===================== -->
+<main *ngIf="isCartEmpty">
+  <!-- Empty Banner -->
+  <empty-cart-banner />
+
+  <!-- Empty Content -->
+  <empty-cart-content />
+</main>
+
+<app-footer className="bg-light" />

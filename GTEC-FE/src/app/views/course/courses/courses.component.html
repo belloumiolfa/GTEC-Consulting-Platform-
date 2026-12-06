@@ -1,0 +1,108 @@
+<section class="card-body pt-0">
+  <div class="container">
+    <form
+      [formGroup]="filters"
+      class="bg-light border p-4 rounded-4 my-4 z-index-9 position-relative"
+    >
+      <div class="row g-3">
+        <div class="col-xl-9">
+          <div class="row">
+            <div class="col-sm-6 col-md-3 pb-2 pb-md-0">
+              <select
+                id="courseCategory"
+                selectFormInput
+                formControlName="category"
+                class="form-select js-choice border-1 z-index-9 bg-transparent"
+                aria-label="Sélectionner la catégorie"
+                data-search-enabled="true"
+                data-remove-item-button="true"
+              >
+                <option value="">Catégorie</option>
+                <option *ngFor="let categ of categories" [value]="categ.key">
+                  {{ isFrench ? categ.label.fr : categ.label.en }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-sm-6 col-md-3 pb-2 pb-md-0">
+              <select
+                id="courselevel"
+                selectFormInput
+                formControlName="level"
+                class="form-select js-choice border-1 z-index-9 bg-transparent"
+                aria-label="Sélectionner la niveau"
+                data-search-enabled="true"
+                data-remove-item-button="true"
+              >
+                <option value="">Niveau du cours</option>
+                <option *ngFor="let level of levels" [value]="level.value">
+                  {{ isFrench ? level.label_fr : level.label_en }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-sm-6 col-md-3 pb-2 pb-md-0">
+              <select
+                id="courselanguages"
+                selectFormInput
+                formControlName="language"
+                class="form-select js-choice border-1 z-index-9 bg-transparent"
+                aria-label="Sélectionner la language"
+                data-search-enabled="true"
+                data-remove-item-button="true"
+              >
+                <option value="">Langue</option>
+                <option *ngFor="let lang of languages" [value]="lang.value">
+                  {{ isFrench ? lang.label_fr : lang.label_en }}
+                </option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-md-3 pb-2 pb-md-0">
+              <select
+                id="courseType"
+                selectFormInput
+                formControlName="courseType"
+                class="form-select js-choice border-1 z-index-9 bg-transparent"
+                aria-label="Sélectionner le type"
+                data-search-enabled="true"
+                data-remove-item-button="true"
+              >
+                <option value="">Tous</option>
+                <option value="PRIVATE">Particulier</option>
+                <option value="COMPANY">Entreprise</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-1">
+          <button
+            type="button"
+            class="btn btn-primary mb-0 rounded-5 z-index-1 w-200"
+            (click)="applyFilters()"
+          >
+            Chercher
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="row mt-3 mb-4">
+      <div class="col-12">
+        <!--    <grid2-product [courses]="courses$" [col]="'col-lg-4 col-xl-4'" />     -->
+        <div class="row g-4">
+          @for (item of filteredCourses; track $index) {
+            <div class="col-md-6 col-xl-4">
+              <app-course-card
+                [item]="item"
+                [user]="currentUser"
+                [isEnrolled]="showEnrollButton(item)"
+              />
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

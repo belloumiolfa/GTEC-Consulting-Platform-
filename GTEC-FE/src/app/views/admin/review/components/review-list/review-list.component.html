@@ -1,0 +1,125 @@
+<div class="card card-body bg-transparent pb-0 border mb-4">
+  <div class="table-responsive border-0">
+    <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+      <thead>
+        <tr>
+          <th scope="col" class="border-0 rounded-start">#</th>
+          <th scope="col" class="border-0">Nom de l’étudiant</th>
+          <th scope="col" class="border-0">Nom du cours</th>
+          <th scope="col" class="border-0">Note</th>
+          <th scope="col" class="border-0">Afficher/Masquer</th>
+          <th scope="col" class="border-0 rounded-end">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of reviews; track $index) {
+          <tr>
+            <td>{{ item.id | number: '2.0' }}</td>
+
+            <td>
+              <div class="d-flex align-items-center position-relative">
+                <div class="avatar avatar-xs mb-2 mb-md-0">
+                  <img [src]="item.image" class="rounded-circle" alt="" />
+                </div>
+                <div class="mb-0 ms-2">
+                  <h6 class="mb-0">
+                    <a href="javascript:void(0);" class="stretched-link">{{
+                      item.name
+                    }}</a>
+                  </h6>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <h6 class="table-responsive-title mb-0">
+                <a href="javascript:void(0);">{{ item.course }}</a>
+              </h6>
+            </td>
+
+            <td>
+              <ul class="list-inline mb-0">
+                <ng-template #t let-fill="fill">
+                  <i class="far fa-star text-warning me-1">
+                    @if (fill > 0) {
+                      <i
+                        class="fas fa-star text-warning filled"
+                        [style.width.%]="fill"
+                      ></i>
+                    }
+                  </i>
+                </ng-template>
+
+                <ngb-rating
+                  [(rate)]="item.rating"
+                  [starTemplate]="t"
+                  [readonly]="true"
+                  [max]="5"
+                />
+              </ul>
+            </td>
+
+            <td>
+              <div class="form-check form-switch form-check-md">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="checkPrivacy1"
+                />
+              </div>
+            </td>
+
+            <td>
+              <a
+                href="javascript:void(0);"
+                class="btn btn-success-soft btn-round me-1 mb-1 mb-md-0"
+                placement="top"
+                ngbTooltip="Modifier"
+              >
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <button
+                class="btn btn-danger-soft btn-round me-1 mb-1 mb-md-0 ms-1"
+                placement="top"
+                ngbTooltip="Supprimer"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+              <a
+                href="javascript:void(0);"
+                class="btn btn-sm btn-info-soft mb-0 ms-1 rounded-5"
+                (click)="openModal()"
+                >Voir</a
+              >
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-footer bg-transparent px-0">
+    <div class="d-sm-flex justify-content-sm-between align-items-sm-center">
+      <p class="mb-0 text-center text-sm-start">
+        Affichage de 1 à 8 sur 20 entrées
+      </p>
+
+      <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
+        <ngb-pagination
+          [collectionSize]="30"
+          [page]="2"
+          size="sm"
+          class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0"
+        >
+          <ng-template ngbPaginationPrevious
+            ><i class="fas fa-angle-left"></i>
+          </ng-template>
+          <ng-template ngbPaginationNext
+            ><i class="fas fa-angle-right"></i>
+          </ng-template>
+        </ngb-pagination>
+      </nav>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activate Your Account - GTEC Consulting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #333333;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555555;
+      line-height: 1.5;
+    }
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    a:hover {
+        text-decoration: none;
+    }
+    .primary{
+        font-size: 48px;
+        color: #d42329;
+        margin: 60px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 24px;
+      background-color: #d42329;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .image-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .image-container img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999999;
+      margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hello,</h1>
+
+    <p>
+        Thank you for registering with <strong>GTEC Consulting</strong>!
+        <br><br>
+        To complete your registration and activate your account, please use the validation code below:
+
+    </p>
+
+    <h1 class="primary" th:text="${code}"></h1>
+
+    <p style="margin-top: 30px;">
+        Please enter this code in the validation page to confirm your account.
+
+        <br>
+        This code will expire in 30 minutes for security reasons.
+    </p>
+
+    <div class="image-container">
+        <img th:src="@{${logoUrl}}" alt="GTEC Logo" />
+    </div>
+
+    <div class="footer">
+        &copy; 2025 GTEC Consulting. All rights reserved.
+    </div>
+</div>
+
+</body>
+
+
+</html>

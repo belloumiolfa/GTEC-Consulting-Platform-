@@ -1,0 +1,56 @@
+<form [formGroup]="parentForm">
+  <div class="col-12 mt-4 mb-5" *ngIf="showUrlInput">
+    <label class="form-label">URL de la vidéo</label>
+    <input
+      class="form-control"
+      type="text"
+      placeholder="Enter video url"
+      id="mediaUrlInput"
+      formControlName="mediaUrl"
+      (input)="onUrlVideo($event)"
+    />
+  </div>
+
+  <div class="col-12" *ngIf="showUploadSection">
+    <div
+      class="position-relative my-4"
+      *ngIf="showUploadSection && showUrlInput"
+    >
+      <hr />
+      <p
+        class="small position-absolute top-50 start-50 translate-middle bg-body px-3 mb-0"
+      >
+        Or
+      </p>
+    </div>
+    <label class="form-label">Upload une vidéo</label>
+    <div class="input-group mb-3">
+      <input
+        type="file"
+        class="form-control"
+        id="courseVideo"
+        accept=".mp4,.webm,.ogg"
+        (change)="onVideoFileSelected($event)"
+      />
+      <label class="input-group-text">.mp4 / .webm / .ogg</label>
+    </div>
+
+    <h5 class="mt-4">Aperçu vidéo</h5>
+    <div *ngIf="videoPreviewUrl" class="mt-3">
+      <video width="50%" height="auto" controls>
+        <source [src]="videoPreviewUrl" type="video/mp4" />
+        Votre navigateur ne prend pas en charge la balise vidéo.
+      </video>
+      <div class="d-sm-flex justify-content-end mt-2">
+        <button
+          type="button"
+          class="btn btn-sm btn-danger-soft mb-3 rounded-5"
+          (click)="removeVideo()"
+          [disabled]="!videoPreviewUrl"
+        >
+          Supprimer la vidéo
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

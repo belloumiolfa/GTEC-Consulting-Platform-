@@ -1,0 +1,153 @@
+<div class="row">
+  <div class="col-md-6 col-lg-12">
+    <div class="card shadow p-2 mb-4 text-center">
+      <div class="rounded-3">
+        <img
+          [src]="
+            instructor?.photo
+              ? basicUrl + instructor?.photo
+              : 'assets/images/avatar/13.png'
+          "
+          class="card-img rounded-circle"
+          alt="course image"
+        />
+      </div>
+
+      <div class="card-body px-3">
+        <ul class="list-inline">
+          <ng-template #t let-fill="fill">
+            <i class="far fa-star text-warning me-1">
+              @if (fill > 0) {
+                <i
+                  class="fas fa-star text-warning filled"
+                  [style.width.%]="fill"
+                ></i>
+              }
+            </i>
+          </ng-template>
+
+          <ngb-rating
+            [rate]="4.5"
+            [starTemplate]="t"
+            [readonly]="true"
+            [max]="5"
+          />
+          <li class="list-inline-item ms-2 h6 fw-light mb-0">4.5/5.0</li>
+        </ul>
+
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item">
+            <a
+              class="btn px-2 btn-sm bg-facebook rounded-5"
+              href="javascript:void(0);"
+              ><i class="fab fa-fw fa-facebook-f"></i
+            ></a>
+          </li>
+          <li class="list-inline-item ms-1">
+            <a
+              class="btn px-2 btn-sm bg-instagram-gradient rounded-5"
+              href="javascript:void(0);"
+              ><i class="fab fa-fw fa-instagram"></i
+            ></a>
+          </li>
+          <li class="list-inline-item ms-1">
+            <a
+              class="btn px-2 btn-sm bg-twitter rounded-5"
+              href="javascript:void(0);"
+              ><i class="fab fa-fw fa-twitter"></i
+            ></a>
+          </li>
+          <li class="list-inline-item ms-1">
+            <a
+              class="btn px-2 btn-sm bg-linkedin rounded-5"
+              href="javascript:void(0);"
+              ><i class="fab fa-fw fa-linkedin-in"></i
+            ></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-12">
+    <div class="card card-body shadow p-4 mb-4">
+      <div class="col-md-6 col-lg-12">
+        <div class="card card-body shadow p-4 mb-4">
+          <!-- Education -->
+          <h4 class="mb-3">Education</h4>
+
+          <ng-container *ngIf="instructor?.education?.length; else noEdu">
+            <div
+              class="d-flex align-items-center mb-4"
+              *ngFor="let edu of instructor?.education"
+            >
+              <span class="icon-md mb-0 bg-light rounded-3">
+                <i class="fas fa-graduation-cap"></i>
+              </span>
+              <div class="ms-3">
+                <h6 class="mb-0">
+                  {{ edu?.title || '-' }}
+                </h6>
+                <p class="mb-0 small text-muted">
+                  {{ edu?.institute || '' }}
+                </p>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #noEdu>
+            <p class="text-muted small mb-4">No education added.</p>
+          </ng-template>
+
+          <hr />
+
+          <!-- Experience -->
+          <h4 class="mb-3">Experience</h4>
+
+          <ng-container *ngIf="instructor?.experiences?.length; else noExp">
+            <div
+              class="d-flex align-items-center mb-4"
+              *ngFor="let exp of instructor?.experiences"
+            >
+              <span class="icon-md mb-0 bg-light rounded-3">
+                <i class="fas fa-briefcase"></i>
+              </span>
+              <div class="ms-3">
+                <h6 class="mb-0">
+                  {{ exp?.title || '-' }}
+                </h6>
+                <p class="mb-0 small text-muted">
+                  {{ exp?.company || '' }}
+                  <span *ngIf="exp?.years">&nbsp;•&nbsp;{{ exp.years }}</span>
+                </p>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #noExp>
+            <p class="text-muted small mb-4">No experience added.</p>
+          </ng-template>
+
+          <hr />
+          <h4 class="mb-3">Compétences</h4>
+
+          <div
+            class="overflow-hidden small"
+            *ngFor="let item of instructor?.skills"
+          >
+            <h6 class="uppercase">{{ item }}</h6>
+            <!--  <ngb-progressbar
+          type="success"
+          [value]="80"
+          class="progress-sm aos"
+          data-aos="slide-right"
+          data-aos-delay="200"
+          data-aos-duration="1000"
+          data-aos-easing="ease-in-out"
+        >
+          <span class="progress-percent-simple h6 mb-0">80%</span>
+        </ngb-progressbar> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

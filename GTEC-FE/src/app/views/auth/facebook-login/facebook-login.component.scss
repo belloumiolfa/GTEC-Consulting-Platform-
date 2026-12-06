@@ -1,0 +1,18 @@
+/* Facebook button styles kept local to this component so utilities can be used in templates */
+.btn-facebook {
+	background-color: #1877F2; /* Facebook brand blue */
+	border-color: #1877F2;
+	color: #fff;
+}
+
+.btn-facebook:hover,
+.btn-facebook:focus {
+	background-color: #165ec9;
+	border-color: #165ec9;
+	color: #fff;
+}
+
+/* ensure icon spacing is consistent when using flex utilities */
+.btn-facebook .fab {
+	font-size: 1.05em;
+}

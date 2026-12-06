@@ -1,0 +1,90 @@
+<a
+  *ngIf="isEditMode"
+  (click)="openModal(addQuestion)"
+  class="btn btn-sm btn-success-soft btn-round me-1 mb-1 mb-md-0"
+  ><i class="far fa-fw fa-edit"></i
+></a>
+<a
+  *ngIf="!isEditMode"
+  class="btn btn-sm btn-primary-soft mb-0 rounded-5"
+  (click)="openModal(addQuestion)"
+  ><i class="bi bi-plus-circle me-2"></i>Ajouter une question</a
+>
+<ng-template #addQuestion let-modal>
+  <div class="modal-content">
+    <div class="modal-header bg-dark">
+      <h5 class="modal-title text-white" id="addQuestionLabel">
+        Ajouter une FAQ
+      </h5>
+      <button
+        type="button"
+        class="btn btn-sm btn-light mb-0 ms-auto"
+        (click)="modal.dismiss()"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form
+        class="row text-start g-3"
+        [formGroup]="questionForm"
+        (ngSubmit)="onSave()"
+      >
+        <div class="col-12">
+          <label class="form-label">Question</label>
+          <input
+            class="form-control"
+            type="text"
+            placeholder="Écrivez une question"
+            formControlName="content"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['content'].errors) ||
+                (error$ | async)?.['content'],
+            }"
+          />
+          <div
+            *ngIf="(error$ | async)?.['content']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['content'] }}
+          </div>
+        </div>
+
+        <div class="col-12 mt-3">
+          <label class="form-label">Répondre</label>
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder="Écrivez une réponse"
+            formControlName="answer"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['answer'].errors) ||
+                (error$ | async)?.['answer'],
+            }"
+            spellcheck="false"
+          ></textarea>
+          <div
+            *ngIf="(error$ | async)?.['answer']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['answer'] }}
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-danger-soft my-0 rounded-5"
+            (click)="modal.dismiss()"
+          >
+            Fermer
+          </button>
+          <button type="submit" class="btn btn-success my-0 rounded-5">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-template>

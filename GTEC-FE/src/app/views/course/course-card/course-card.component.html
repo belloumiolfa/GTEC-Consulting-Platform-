@@ -1,0 +1,159 @@
+<div class="card action-trigger-hover border bg-transparent rounded-5">
+  <img
+    *ngIf="courseImageUrl(item); else defaultImage"
+    [src]="courseImageUrl(item)"
+    class="rounded"
+    alt="{{ item?.courseData?.title }}"
+  />
+  <ng-template #defaultImage>
+    <img
+      src="assets/images/courses/4by3/01.jpg"
+      class="rounded"
+      alt="default course image"
+    />
+  </ng-template>
+  <!--  <div class="card-img-overlay">
+              <div class="card-element-hover d-flex justify-content-end">
+                <a
+                  [routerLink]="'/course/detail-adv/' + item.id"
+                  class="icon-md bg-white rounded-circle text-center"
+                >
+                  <i class="fas fa-eye text-danger"></i>
+                </a>
+              </div>
+            </div> -->
+
+  <!--  <div class="ribbon mt-3">
+              <span>{{ item.courseData?.level }}</span>
+            </div> -->
+
+  <div class="card-body pb-0">
+    <div class="d-flex justify-content-between mb-3">
+      <span class="hstack gap-2">
+        <!--  @for (badge of item.courseData?.category; track badge) { -->
+        <a
+          href="javascript:void(0);"
+          class="badge"
+          [ngClass]="'bg-primary text-primary bg-opacity-10'"
+          >{{ item.courseData?.category }}</a
+        >
+        <a
+          href="javascript:void(0);"
+          [class]="'badge  ' + getLevelColor(item.courseData?.level)"
+          >{{ item.courseData?.level }}</a
+        >
+      </span>
+      <a
+        href="javascript:void(0);"
+        class="h6 fw-light mb-0"
+        *ngIf="user === null || user?.roles?.includes('STUDENT')"
+      >
+        <i class="far fa-bookmark"></i>
+      </a>
+    </div>
+
+    <h5
+      class="card-title"
+      style="
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* limit to 2 lines */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        line-height: 1.4rem; /* your line height */
+        height: calc(1.4rem * 2); /* exactly 2 lines */
+      "
+    >
+      <a [routerLink]="'/course/detail-adv/' + item.id">{{
+        item?.courseData?.title
+      }}</a>
+    </h5>
+
+    <div class="d-flex justify-content-between mb-2">
+      <div class="hstack gap-2">
+        <!--   <p class="text-warning m-0">
+                    {{ item.rating
+                    }}<i class="fas fa-star text-warning ms-1"></i>
+                  </p>
+                  <span class="small">({{ item.reviews }})</span>-->
+      </div>
+      <div class="hstack gap-2" style="text-align: right">
+        <p class="h6 fw-light mb-0 m-0">
+          {{ item.courseData?.students?.length }}
+        </p>
+        <span class="small">(Participants)</span>
+      </div>
+    </div>
+
+    <div class="hstack gap-3">
+      <span class="h6 fw-light mb-0"
+        ><i class="far fa-clock text-danger me-2"></i
+        >{{ item.courseData?.startDate | date }}</span
+      >
+      <span class="h6 fw-light mb-0"
+        ><i class="fas fa-table text-orange me-2"></i
+        >{{ item.chapters?.length }} chapitres</span
+      >
+    </div>
+  </div>
+
+  <div class="card-footer pt-0 bg-transparent">
+    <hr />
+
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <div
+          class="avatar avatar-sm"
+          *ngIf="item?.courseData?.instructor?.id !== null"
+        >
+          <img
+            [src]="
+              item?.courseData?.instructor?.photo
+                ? baseUrl + item?.courseData?.instructor?.photo
+                : 'assets/images/avatar/13.png'
+            "
+            [alt]="
+              item?.courseData?.instructor?.firstName +
+              ' ' +
+              item?.courseData?.instructor?.lastName
+            "
+            class="avatar-img rounded-circle"
+          />
+        </div>
+        <p class="mb-0 ms-2" *ngIf="item?.courseData?.instructor?.id !== null">
+          <a href="javascript:void(0);" class="h6 fw-light mb-0">{{
+            item?.courseData?.instructor?.firstName +
+              ' ' +
+              item?.courseData?.instructor?.lastName
+          }}</a>
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-primary mb-0 item-show">
+          {{ item.courseData?.price }} {{ currency }}
+        </h4>
+        <a
+          *ngIf="!user || (user?.roles?.includes('STUDENT') && isEnrolled)"
+          href="javascript:void(0);"
+          (click)="addItemToCart(item.id)"
+          class="btn btn-sm btn-primary-soft item-show-hover"
+        >
+          Ajouter au panier <i class="fas fa-shopping-cart me-2"></i>
+        </a>
+
+        <a
+          *ngIf="
+            (user && user?.roles?.includes('ADMIN')) ||
+            user?.roles?.includes('SUPER_ADMIN')
+          "
+          href="admin/course/create-course/+{{ item.id }}"
+          class="btn btn-sm btn-primary-soft item-show-hover"
+        >
+          Modifier <i class="fas fa-edit me-2"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

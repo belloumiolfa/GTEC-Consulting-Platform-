@@ -1,0 +1,88 @@
+<div class="card bg-transparent border rounded-3 h-100">
+  <div class="card-header bg-light border-bottom">
+    <h5 class="card-header-title mb-0">Informations personnelles</h5>
+  </div>
+
+  <div class="card-body">
+    <div class="avatar avatar-xl mb-3">
+      <img
+        class="avatar-img rounded-circle"
+        [src]="
+          instructor$?.photo
+            ? basicUrl + instructor$?.photo
+            : 'assets/images/avatar/13.png'
+        "
+        alt="avatar"
+      />
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item">
+            <span>Title:</span>
+            <span class="h6 mb-0">
+              {{ instructor$?.gender === 'F' ? 'Ms.' : 'Mr.' }}
+            </span>
+          </li>
+          <li class="list-group-item">
+            <span>Email:</span>
+            <span class="h6 mb-0"> {{ instructor$?.email }}</span>
+          </li>
+          <li class="list-group-item">
+            <span>Emplacement:</span>
+            <span class="h6 mb-0"> {{ instructor$?.address }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Éducation:</span>
+            <span class="h6 mb-0"> {{ instructor$?.education }}</span>
+          </li>
+          <li class="list-group-item">
+            <span>Date d'adhésion :</span>
+            <span class="h6 mb-0">
+              {{ instructor$?.createdAt | date: 'dd/MM/yyyy' }}</span
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-md-6">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item">
+            <span>Nom et prénom :</span>
+            <span class="h6 mb-0">
+              {{ instructor$?.firstName }} {{ instructor$?.lastName }}
+            </span>
+          </li>
+          <li class="list-group-item">
+            <span>Numéro de portable:</span>
+            <span class="h6 mb-0"> {{ instructor$?.phone }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Profession:</span>
+            <span class="h6 mb-0"> {{ instructor$?.profession }}</span>
+          </li>
+          <li class="list-group-item">
+            <span>Compétances:</span>
+            <span class="h6 mb-0">
+              {{ instructor$?.skills?.join(', ') || 'Aucune' }}
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-12">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item d-flex">
+            <span>Description:</span>
+            <p class="h6 mb-0">
+              {{ instructor$?.resume }}
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

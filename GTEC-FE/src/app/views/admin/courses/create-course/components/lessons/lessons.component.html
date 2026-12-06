@@ -1,0 +1,40 @@
+<div>
+  <div *ngFor="let item of lessons$ | async; trackBy: trackByLesson">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="position-relative">
+        <lightgallery
+          [settings]="settings"
+          class="position-absolute top-50 start-50 translate-middle"
+        >
+          <a
+            [href]="item.media?.url"
+            class="btn btn-danger-soft btn-round btn-sm mb-0 stretched-link position-static"
+            data-glightbox=""
+            data-gallery="video-tour"
+          >
+            <i class="fas fa-play"></i>
+          </a>
+        </lightgallery>
+      </div>
+
+      <span class="ms-2 mb-0 h6 fw-light">{{ item.title }}</span>
+      <div>
+        <app-add-topic
+          [isEditMode]="true"
+          [chapterId]="chapterId"
+          [lessonId]="item.id"
+        ></app-add-topic>
+        <button
+          class="btn btn-sm btn-danger-soft btn-round mb-0"
+          (click)="onDelete(item.id)"
+        >
+          <i class="fas fa-fw fa-times"></i>
+        </button>
+      </div>
+    </div>
+    <hr />
+  </div>
+
+  <app-add-topic [isEditMode]="false" [chapterId]="chapterId"></app-add-topic>
+  <app-add-lecture [chapterId]="chapterId" [isEditMode]="true" />
+</div>

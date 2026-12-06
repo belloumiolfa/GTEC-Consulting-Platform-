@@ -1,0 +1,28 @@
+<div class="row g-4 mb-4">
+  <div class="col-sm-6 col-lg-4">
+    <div
+      class="text-center p-4 bg-primary bg-opacity-10 border border-primary rounded-3"
+    >
+      <h6>Nombre total de cours</h6>
+      <h2 class="mb-0 fs-1 text-primary">{{ courseStat?.allCourses }}</h2>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-4">
+    <div
+      class="text-center p-4 bg-success bg-opacity-10 border border-success rounded-3"
+    >
+      <h6>Cours activés</h6>
+      <h2 class="mb-0 fs-1 text-success">{{ courseStat?.currentCourses }}</h2>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-4">
+    <div
+      class="text-center p-4 bg-warning bg-opacity-15 border border-warning rounded-3"
+    >
+      <h6>Cours en attente</h6>
+      <h2 class="mb-0 fs-1 text-warning">{{ courseStat?.futureCourses }}</h2>
+    </div>
+  </div>
+</div>

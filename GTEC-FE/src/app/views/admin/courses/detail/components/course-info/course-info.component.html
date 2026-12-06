@@ -1,0 +1,266 @@
+<!-- <div class="card bg-transparent border rounded-3 h-100">
+  <div class="card-header bg-light border-bottom">
+    <h5 class="card-header-title">
+      {{ course$?.courseData?.title }}
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <img
+          *ngIf="courseImageUrl"
+          [src]="courseImageUrl"
+          class="rounded"
+          alt="{{ course$?.courseData?.title }}"
+        />
+        <img
+          *ngIf="!courseImageUrl"
+          src="assets/images/courses/4by3/01.jpg"
+          class="rounded"
+          alt="default course image"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <p class="mb-3">
+          {{ course$?.courseData?.shortDescription }}
+        </p>
+
+        <h5 class="mb-3">{{ currency }}{{ course$?.courseData?.price }}</h5>
+
+        <div class="d-sm-flex align-items-center">
+          <div class="avatar avatar-md">
+            <img
+              class="avatar-img rounded-circle"
+              src="assets/images/avatar/05.jpg"
+              alt="avatar"
+            />
+          </div>
+          <div class="ms-sm-3 mt-2 mt-sm-0">
+            <h6 class="mb-0">
+              <a href="javascript:void(0);"> </a>
+            </h6>
+            <p class="mb-0 small"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-md-6">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item">
+            <span>release date:</span>
+            <span class="h6 mb-0">
+              {{ course$?.createdAt | date: 'dd/MM/yyyy' }}</span
+            >
+          </li>
+
+          <li class="list-group-item">
+            <span>Heure totale :</span>
+            <span class="h6 mb-0">
+              {{ calculateTotalDuration(course$?.chapters!) }}</span
+            >
+          </li>
+
+          <li class="list-group-item">
+            <span>Total inscrit:</span>
+            <span class="h6 mb-0"> </span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Certefication:</span>
+            <span class="h6 mb-0"> Oui</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-md-6">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item">
+            <span>Compétences:</span>
+            <span class="h6 mb-0"> {{ course$?.courseData?.level }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Leçon Totale:</span>
+            <span class="h6 mb-0"> {{ totalLessons(course$?.chapters!) }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Langue:</span>
+            <span class="h6 mb-0"> {{ course$?.courseData?.languages! }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Avis:</span>
+            <span class="h6 mb-0">
+              <i class="fas fa-star text-warning ms-1"></i
+            ></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div> 
+</div>
+ -->
+<div class="card bg-transparent border rounded-3 h-100">
+  <div class="card-header bg-light border-bottom">
+    <h5 class="card-header-title">{{ course?.courseData?.title }}</h5>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <img
+          *ngIf="courseImageUrl(course); else defaultImage"
+          [src]="courseImageUrl(course)"
+          class="rounded"
+          alt="{{ course?.courseData?.title }}"
+        />
+        <ng-template #defaultImage>
+          <img
+            src="assets/images/courses/4by3/01.jpg"
+            class="rounded"
+            alt="default course image"
+          />
+        </ng-template>
+      </div>
+
+      <div class="col-md-6">
+        <p class="mb-3">{{ course?.courseData?.shortDescription }}</p>
+
+        <h5 class="mb-3">{{ currency }}{{ course?.courseData?.price }}</h5>
+
+        <div class="d-sm-flex align-items-center">
+          @if (course?.courseData?.instructor) {
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-xs flex-shrink-0">
+                <img
+                  class="avatar-img rounded-circle"
+                  [src]="
+                    course?.courseData?.instructor?.photo
+                      ? basicUrl + course?.courseData?.instructor?.photo
+                      : 'assets/images/avatar/13.png'
+                  "
+                  alt="avatar"
+                />
+              </div>
+              <div class="ms-2">
+                <h6 class="mb-0 fw-light">
+                  <a
+                    [routerLink]="
+                      '/admin/instructor/detail/' +
+                      course?.courseData?.instructor?.id
+                    "
+                  >
+                    {{
+                      course?.courseData?.instructor?.firstName +
+                        ' ' +
+                        course?.courseData?.instructor?.lastName
+                    }}
+                  </a>
+                </h6>
+              </div>
+              <a
+                class="btn btn-round me-1 mb-1 mb-md-0 ms-1"
+                placement="top"
+                ngbTooltip="Edit"
+                (click)="openModal(course?.id)"
+              >
+                <i class="bi bi-pencil-square btn-success-soft"></i>
+              </a>
+            </div>
+          } @else {
+            <button
+              class="btn btn-sm btn-outline-primary rounded-5"
+              (click)="openModal(course?.id)"
+            >
+              + Instructeur
+            </button>
+          }
+          <!--  <div class="avatar avatar-md">
+            <img
+              class="avatar-img rounded-circle"
+              src="assets/images/avatar/05.jpg"
+              alt="avatar"
+            />
+          </div>
+          <div class="ms-sm-3 mt-2 mt-sm-0">
+            <h6 class="mb-0">
+              <a href="javascript:void(0);">By Instructor</a>
+            </h6>
+            <p class="mb-0 small">Fondateur de la société</p>
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-md-6">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item">
+            <span>Release date:</span>
+            <span class="h6 mb-0">{{
+              course?.createdAt | date: 'dd/MM/yyyy'
+            }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Heure totale :</span>
+            <span class="h6 mb-0">{{
+              calculateTotalDuration(course?.chapters)
+            }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Total inscrit:</span>
+            <span class="h6 mb-0">12,000+</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Certification:</span>
+            <span class="h6 mb-0">Oui</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-md-6">
+        <ul class="list-group list-group-borderless">
+          <li class="list-group-item">
+            <span>Compétences:</span>
+            <span class="h6 mb-0">{{ course?.courseData?.level }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Leçon Totale:</span>
+            <span class="h6 mb-0">{{ totalLessons(course?.chapters) }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <span>Langue:</span>
+            <span class="h6 mb-0">
+              {{
+                getLanguageLabels(course?.courseData?.languages).join(', ')
+              }}</span
+            >
+          </li>
+
+          <li class="list-group-item">
+            <span>Avis:</span>
+            <span class="h6 mb-0">
+              <i class="fas fa-star text-warning ms-1"></i>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="list-group-item" style="margin-left: 15px">
+        <span>Description:</span>
+        <span class="h6 mb-0">
+          {{ course?.courseData?.shortDescription }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

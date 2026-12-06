@@ -1,0 +1,26 @@
+<section class="pt-0 pt-md-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mb-4">
+        <h2 class="mb-0">
+          Nos <span class="text-primary">formations</span> phares
+        </h2>
+        <p class="mb-0">Découvrez les cours les plus demandés du moment.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @for (item of courses$; track $index) {
+        <div class="col-md-6 col-xl-4">
+          <app-course-card [item]="item" />
+        </div>
+      }
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/course/private" class="btn btn-lg btn-primary mb-0 rounded-5"
+        >Découvrir plus<i class="fas fa-sync ms-2"></i
+      ></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+<div class="modal-header bg-dark">
+  <h5 class="modal-title text-white" id="appDetaillabel">
+    Détails du candidat
+  </h5>
+  <button
+    type="button"
+    class="btn btn-sm btn-light mb-0 ms-auto rounded-5"
+    (click)="activeModal.dismiss()"
+  >
+    <i class="bi bi-x-lg"></i>
+  </button>
+</div>
+
+<div class="modal-body p-5">
+  <div class="d-flex align-items-center position-relative">
+    <div class="avatar avatar-md">
+      <img
+        [src]="
+          student.photo
+            ? this.basicUrl + student.photo
+            : 'assets/images/avatar/13.png'
+        "
+        class="avatar-img rounded-circle"
+        alt=""
+      />
+    </div>
+  </div>
+
+  <span class="small">Nom du candidat :</span>
+  <h6 class="mb-3">{{ student.firstName }} {{ student.lastName }}</h6>
+
+  <span class="small">E-mail du candidat :</span>
+  <h6 class="mb-3">{{ student.email }}</h6>
+
+  <span class="small">Numéro de téléphone du candidat:</span>
+  <h6 class="mb-3">{{ student.phone }}</h6>
+  <span class="small">Education du candidat:</span>
+  <h6 class="mb-3" *ngFor="let ed of student?.education">{{ ed }}</h6>
+
+  <span class="small">Résumé :</span>
+  <p class="text-dark mb-2">
+    {{ student.resume }}
+  </p>
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-danger-soft my-0 rounded-5"
+    (click)="activeModal.dismiss()"
+  >
+    Fermer
+  </button>
+</div>

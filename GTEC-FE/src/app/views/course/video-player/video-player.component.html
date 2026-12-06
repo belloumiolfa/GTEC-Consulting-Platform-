@@ -1,0 +1,96 @@
+<main>
+  <section class="py-0 bg-dark position-relative">
+    <div class="row g-0">
+      <div class="d-flex">
+        <!-- LEFT: Player -->
+        <div class="overflow-hidden fullscreen-video w-100">
+          <div class="video-player rounded-3">
+            <ng-container *ngIf="lesson as l">
+              <!-- Access gate -->
+              <ng-container *ngIf="hasCourseAccess; else noAccess">
+                <div
+                  class="video-player rounded-3"
+                  *ngIf="player; else noMedia"
+                >
+                  <!-- HTML5 video with Plyr  :                       
+                   [poster]="v.poster || 'assets/images/videos/poster.jpg'"
+-->
+                  <ng-container *ngIf="html5 as v">
+                    <video appPlyr controls crossorigin="anonymous" playsinline>
+                      <ng-container *ngFor="let s of v.sources">
+                        <source
+                          [src]="s.src"
+                          [type]="s.type"
+                          [attr.size]="s.size"
+                        />
+                      </ng-container>
+
+                      <!-- Optional captions when backend provides them
+                      <track kind="captions" label="English" srclang="en" [src]="v.tracks?.en" default />
+                      <track kind="captions" label="French"  srclang="fr" [src]="v.tracks?.fr" />
+                      -->
+                    </video>
+                  </ng-container>
+
+                  <!-- External providers (YouTube/Vimeo/other) -->
+                  <ng-container *ngIf="embed as e">
+                    <iframe
+                      [src]="e.url"
+                      width="100%"
+                      height="520"
+                      frameborder="0"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      allowfullscreen
+                    ></iframe>
+                  </ng-container>
+                </div>
+
+                <!-- No media fallback -->
+                <ng-template #noMedia>
+                  <div class="alert alert-info my-3">
+                    Aucune ressource vidéo disponible pour cette leçon.
+                  </div>
+                </ng-template>
+              </ng-container>
+
+              <!-- No access fallback -->
+              <ng-template #noAccess>
+                <div class="alert alert-warning my-3">
+                  Vous n’avez pas encore l’accès à cette leçon.
+                </div>
+              </ng-template>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- RIGHT: Collapsible course content -->
+        <div class="justify-content-end position-relative">
+          <button
+            class="navbar-toggler btn btn-white mt-4 plyr-toggler"
+            type="button"
+            (click)="isCollapsed = !isCollapsed"
+            data-bs-toggle="collapse"
+            [attr.aria-expanded]="!isCollapsed"
+            aria-controls="collapseWidthExample"
+          >
+            <span class="navbar-toggler-animation">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <div
+            #collapse="ngbCollapse"
+            [(ngbCollapse)]="isCollapsed"
+            class="collapse collapse-horizontal"
+            id="collapseWidthExample"
+          >
+            <!-- Ensure selector matches your CourseContentComponent -->
+            <video-course-content [course]="course" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,143 @@
+<a
+  *ngIf="isEditMode"
+  (click)="openModal(addTopic)"
+  class="btn btn-sm btn-success-soft btn-round me-1 mb-1 mb-md-0"
+  ><i class="far fa-fw fa-edit"></i
+></a>
+<a
+  *ngIf="!isEditMode"
+  class="btn btn-sm btn-secondary-soft mb-0 rounded-5"
+  (click)="openModal(addTopic)"
+  ><i class="bi bi-plus-circle me-2"></i>Ajouter une séance</a
+>
+
+<ng-template #addTopic let-modal>
+  <div class="modal-content">
+    <div class="modal-header bg-dark">
+      <h5 class="modal-title text-white" id="addTopicLabel">
+        Ajouter une séance
+      </h5>
+      <button type="button" class="btn mb-0 ms-auto" (click)="modal.dismiss()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <form class="text-start g-3" [formGroup]="topicForm" (ngSubmit)="onSave()">
+      <div class="modal-body row">
+        <div class="col-md-12">
+          <label class="form-label">Nom séance</label>
+          <input
+            class="form-control"
+            type="text"
+            placeholder="Entrer Nom séance"
+            formControlName="title"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['title'].errors) ||
+                (error$ | async)?.['title'],
+            }"
+          />
+          <div
+            *ngIf="(error$ | async)?.['title']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['title'] }}
+          </div>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Durée en heur</label>
+          <input
+            class="form-control"
+            type="number"
+            placeholder="Entrer la durée"
+            formControlName="duration"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['duration'].errors) ||
+                (error$ | async)?.['duration'],
+            }"
+          />
+          <div
+            *ngIf="(error$ | async)?.['duration']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['duration'] }}
+          </div>
+        </div>
+        <app-add-video
+          [parentForm]="topicForm"
+          [videoPreviewUrl]="videoPreviewUrl"
+          (videoFileChanged)="onVideoFileChanged($event)"
+          (videoUrlChanged)="onVideoUrlChanged($event)"
+        ></app-add-video>
+
+        <div class="col-12 mt-3">
+          <label class="form-label">Descriptif du séance </label>
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder=""
+            spellcheck="false"
+            formControlName="content"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['content'].errors) ||
+                (error$ | async)?.['content'],
+            }"
+          ></textarea>
+          <div
+            *ngIf="(error$ | async)?.['content']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['content'] }}
+          </div>
+        </div>
+
+        <div class="col-6 mt-3">
+          <div class="btn-group" role="group" aria-label="Access type">
+            <input
+              type="radio"
+              class="btn-check"
+              id="accessFree"
+              [value]="true"
+              formControlName="access"
+              name="access"
+            />
+            <label
+              class="btn btn-sm btn-light btn-primary-soft-check border-0 m-0"
+              for="accessFree"
+            >
+              Gratuite
+            </label>
+
+            <input
+              type="radio"
+              class="btn-check"
+              id="accessPremium"
+              [value]="false"
+              formControlName="access"
+              name="access"
+            />
+            <label
+              class="btn btn-sm btn-light btn-primary-soft-check border-0 m-0"
+              for="accessPremium"
+            >
+              Prime
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-danger-soft my-0 rounded-5"
+          (click)="modal.dismiss()"
+        >
+          Fermer
+        </button>
+        <button type="submit" class="btn btn-success my-0 rounded-5">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</ng-template>

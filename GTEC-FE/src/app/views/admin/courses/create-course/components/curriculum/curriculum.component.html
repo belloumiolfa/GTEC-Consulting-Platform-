@@ -1,0 +1,70 @@
+<div
+  id="step-3"
+  role="tabpanel"
+  class="content fade"
+  aria-labelledby="steppertrigger3"
+>
+  <h4>Programme</h4>
+
+  <hr />
+
+  <div class="row">
+    <div class="d-sm-flex justify-content-sm-between align-items-center mb-3">
+      <h5 class="mb-2 mb-sm-0">Importer les chapitres</h5>
+      <app-add-lecture [courseId]="courseId" />
+    </div>
+
+    <div
+      ngbAccordion
+      [closeOthers]="true"
+      class="accordion accordion-icon accordion-bg-light"
+      id="accordionExample2"
+    >
+      <div
+        ngbAccordionItem
+        [collapsed]="true"
+        class="accordion-item mb-3"
+        *ngFor="
+          let chapter of chapters$ | async;
+          let i = index;
+          trackBy: trackByChapterId
+        "
+      >
+        <h6 ngbAccordionHeader class="accordion-header font-base">
+          <button
+            ngbAccordionButton
+            class="accordion-button fw-bold rounded d-inline-block collapsed d-block pe-5"
+            type="button"
+            data-bs-toggle="collapse"
+            [attr.data-bs-target]="'#collapse-' + chapter.id"
+            aria-expanded="false"
+            [attr.aria-controls]="'collapse-' + chapter.id"
+          >
+            {{ chapter.name }}
+          </button>
+        </h6>
+
+        <div ngbAccordionCollapse class="accordion-collapse collapse show">
+          <div class="accordion-body mt-3" ngbAccordionBody>
+            <app-lessons [chapterId]="chapter.id"></app-lessons>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <button
+        class="btn btn-secondary prev-btn mb-0 rounded-5"
+        (click)="stepperInstance?.previous()"
+      >
+        Précédent 
+      </button>
+      <button
+        class="btn btn-primary next-btn mb-0 rounded-5"
+        (click)="stepperInstance?.next()"
+      >
+         Suivant
+      </button>
+    </div>
+  </div>
+</div>

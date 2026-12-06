@@ -1,0 +1,43 @@
+<form class="row g-4">
+  <div class="col-12 justify-content-center align-items-center">
+    <label class="form-label">Photo de profil</label>
+    <div class="d-flex align-items-center">
+      <label
+        class="position-relative me-4"
+        for="uploadfile-1"
+        title="Replace this pic"
+      >
+        <span class="avatar avatar-xl">
+          <img
+            id="uploadfile-1-preview"
+            class="avatar-img rounded-circle border border-white border-3 shadow"
+            [src]="photoPreview"
+            alt=""
+          />
+        </span>
+        <button
+          type="button"
+          class="uploadremove"
+          (click)="removePhoto()"
+          aria-label="Remove photo"
+          *ngIf="selectedFile"
+        >
+          <i class="bi bi-x text-white"></i>
+        </button>
+      </label>
+
+      <label
+        class="btn btn-primary-soft mb-0 rounded-5"
+        for="uploadfile-instructor"
+        >Changer</label
+      >
+      <input
+        id="uploadfile-instructor"
+        class="form-control d-none"
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+      />
+    </div>
+  </div>
+</form>

@@ -1,0 +1,80 @@
+<section>
+  <div class="container">
+    <div class="row g-4 g-lg-0 align-items-center">
+      <div class="col-md-6 align-items-center text-center">
+        <img src="assets/images/element/contact.svg" class="h-400px" alt="" />
+
+        <div
+          *ngIf="socialLinks.length > 0"
+          class="d-sm-flex align-items-center justify-content-center mt-2 mt-sm-4"
+        >
+          <h5 class="mb-0">Suivez-nous sur:</h5>
+          <ul class="list-inline mb-0 mt-3">
+            @for (item of socialLinks; track $index; let first = $first) {
+              <li class="list-inline-item" [ngClass]="{ 'ms-1': !first }">
+                <a
+                  class=" btn btn-white btn-sm shadow px-2 text-{{
+                    item.label
+                  }} rounded-5"
+                  [href]="item.url"
+                >
+                  <i [class]="item.icon || 'fab fa-link'"></i>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <h2 class="mt-4 mt-md-0">Discutons ensemble</h2>
+        <p>
+          Pour une demande de devis ou simplement échanger autour d’un café,
+          contactez-nous directement ou remplissez le formulaire. Nous
+          reviendrons vers vous rapidement.
+        </p>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <div class="mb-4 bg-light-input">
+            <label for="yourName" class="form-label">Votre nom *</label>
+            <input
+              type="text"
+              formControlName="name"
+              class="form-control form-control-lg"
+              id="yourName"
+              [ngClass]="{ 'is-invalid': submitted && form['name'].errors }"
+            />
+          </div>
+
+          <div class="mb-4 bg-light-input">
+            <label for="emailInput" class="form-label">Adresse e-mail *</label>
+            <input
+              type="email"
+              formControlName="email"
+              class="form-control form-control-lg"
+              id="emailInput"
+              [ngClass]="{ 'is-invalid': submitted && form['email'].errors }"
+            />
+          </div>
+
+          <div class="mb-4 bg-light-input">
+            <label for="textareaBox" class="form-label">Message *</label>
+            <textarea
+              class="form-control"
+              formControlName="message"
+              id="textareaBox"
+              rows="4"
+              [ngClass]="{ 'is-invalid': submitted && form['message'].errors }"
+            ></textarea>
+          </div>
+
+          <div class="d-grid">
+            <button class="btn btn-lg btn-primary mb-0" type="submit">
+              Envoyer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

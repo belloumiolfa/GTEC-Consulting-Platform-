@@ -1,0 +1,82 @@
+<nav class="navbar top-bar navbar-light border-bottom py-0 py-xl-3">
+  <div class="container-fluid p-0">
+    <!-- row -->
+    <div class="d-flex align-items-center w-100 gap-3 gap-xl-4">
+      <!-- left: sidebar toggler + logo -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Sidebar toggler -->
+        <button
+          class="navbar-toggler me-1 d-xl-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          (click)="openSidebar()"
+          aria-expanded="true"
+          aria-label="Toggle navigation"
+          data-bs-auto-close="outside"
+        >
+          <i class="bi bi-text-right fa-fw h2 lh-0 mb-0 rtl-flip"></i>
+        </button>
+
+        <!-- Logo (visible all sizes; hide on xl if you want) -->
+        <a class="navbar-brand ms-1" routerLink="/">
+          <img
+            class="light-mode-item navbar-brand-item h-30px"
+            src="assets/images/logo.png"
+            alt=""
+          />
+          <img
+            class="dark-mode-item navbar-brand-item h-30px"
+            src="assets/images/logo-light.png"
+            alt=""
+          />
+        </a>
+      </div>
+
+      <!-- right cluster (search + icons) -->
+      <div class="d-flex align-items-center ms-auto">
+        <!-- Search icon (styled like navbar toggler) -->
+        <button
+          class="navbar-toggler btn-icon"
+          type="button"
+          (click)="collapse.toggle()"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarTopSearch"
+          aria-controls="navbarTopSearch"
+          [attr.aria-expanded]="!isCollapsed"
+          aria-label="Search"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Collapsed search panel -->
+        <div
+          #collapse="ngbCollapse"
+          [(ngbCollapse)]="isCollapsed"
+          id="navbarTopSearch"
+          class="collapse position-absolute start-0 end-0 top-100 px-3 py-2 bg-white shadow-sm rounded-3 mt-2 z-3"
+        >
+          <form class="position-relative">
+            <input
+              class="form-control pe-5 bg-secondary bg-opacity-10 border-0"
+              type="search"
+              placeholder="Recherche"
+              aria-label="Search"
+            />
+            <button
+              class="bg-transparent px-2 py-0 border-0 position-absolute top-50 end-0 translate-middle-y"
+              type="submit"
+            >
+              <i class="fas fa-search fs-6 text-primary"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- notification / profile -->
+        <ul class="navbar-nav flex-row align-items-center ms-2">
+          <li class="nav-item ms-2 ms-md-3 dropdown"><app-notification /></li>
+          <li class="nav-item ms-2 ms-md-3 dropdown"><app-profile-menu /></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

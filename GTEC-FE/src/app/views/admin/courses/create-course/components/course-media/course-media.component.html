@@ -1,0 +1,116 @@
+<div
+  id="step-2"
+  role="tabpanel"
+  class="content fade"
+  aria-labelledby="steppertrigger2"
+>
+  <h4>Médias du cours</h4>
+
+  <hr />
+
+  <form [formGroup]="courseMediaForm" (ngSubmit)="onSave()">
+    <div class="row">
+      <div class="col-12">
+        <div
+          class="text-center justify-content-center align-items-center p-4 p-sm-5 border border-2 border-dashed position-relative rounded-3"
+        >
+          <!-- Show course image if available -->
+          <img
+            *ngIf="courseImageUrl; else defaultImage"
+            [src]="courseImageUrl"
+            class="h-50px"
+            alt="Course Image"
+          />
+
+          <!-- Fallback to default -->
+          <ng-template #defaultImage>
+            <img
+              src="assets/images/element/gallery.svg"
+              class="h-50px"
+              alt="Default Placeholder"
+            />
+          </ng-template>
+          <div>
+            <h6 class="my-2">
+              Téléversez l’image du cours ici, ou parcourez<a
+                href="javascript:void();"
+                class="text-primary"
+              >
+                Choisir un fichier</a
+              >
+            </h6>
+            <label style="cursor: pointer">
+              <span>
+                <input
+                  class="form-control stretched-link"
+                  type="file"
+                  name="my-image"
+                  id="image"
+                  accept="image/gif, image/jpeg, image/png"
+                  (change)="onImageFileSelected($event)"
+                />
+              </span>
+            </label>
+            <p class="small mb-0 mt-2">
+              <b>Note :</b> Seuls les formats JPG, JPEG et PNG sont acceptés.
+              Dimensions recommandées : <b>412px × 264px</b>. Une image plus
+              grande sera automatiquement recadrée au format <b>4:3</b> pour
+              s’adapter aux miniatures et aperçus.
+            </p>
+          </div>
+        </div>
+
+        <div class="d-sm-flex justify-content-end mt-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-danger-soft mb-3 rounded-5"
+            [disabled]="!courseImageUrl && !imagePreviewUrl"
+            (click)="onDelete('image')"
+          >
+            Supprimer l’image
+          </button>
+        </div>
+      </div>
+
+      <app-add-video
+        [parentForm]="courseMediaForm"
+        [videoPreviewUrl]="videoPreviewUrl"
+        (videoFileChanged)="onVideoFileChanged($event)"
+        (videoUrlChanged)="onVideoUrlChanged($event)"
+        (onDeleteChange)="onDelete('video')"
+      ></app-add-video>
+
+      <div class="d-flex justify-content-between mt-3">
+        <button class="btn btn-secondary prev-btn mb-0 rounded-5">
+          Précédent 
+        </button>
+
+        <div class="d-flex justify-content-end mt-3">
+          <button
+            *ngIf="!formSavedSuccessfully"
+            class="btn btn-primary mb-0 rounded-5"
+            type="submit"
+          >
+            <!-- [disabled]="courseMediaForm.invalid" -->
+            <ng-container *ngIf="loading$ | async; else courseData">
+              <span
+                class="spinner-border spinner-border-sm"
+                role="status"
+                aria-hidden="true"
+              ></span>
+            </ng-container>
+            <ng-template #courseData> Sauvegarder </ng-template>
+          </button>
+          <!-- ✅ New Button: Show only if form was successfully submitted -->
+          <button
+            *ngIf="formSavedSuccessfully"
+            class="btn btn-success mb-0 ms-3 rounded-5 next-btn"
+            type="button"
+          >
+            Suivant
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

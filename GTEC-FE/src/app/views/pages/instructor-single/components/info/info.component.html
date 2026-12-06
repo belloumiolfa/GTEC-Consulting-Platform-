@@ -1,0 +1,38 @@
+<h5 class="mb-0">Salut, je suis</h5>
+<h1 class="mb-0">{{ instructor?.firstName + ' ' + instructor?.lastName }}</h1>
+<p>{{ instructor?.profession }}</p>
+
+<p class="mt-4">
+  {{ instructor?.resume }}
+</p>
+
+<ul class="list-group list-group-borderless">
+  <li class="list-group-item px-0">
+    <span class="h6 fw-light"
+      ><i class="fas fa-fw fa-map-marker-alt text-primary me-1 me-sm-3"></i
+      >Address:</span
+    >
+    <span> {{ instructor?.address }} </span>
+  </li>
+  <li class="list-group-item px-0">
+    <span class="h6 fw-light"
+      ><i class="fas fa-fw fa-envelope text-primary me-1 me-sm-3"></i
+      >Email:</span
+    >
+    <span> {{ instructor?.email }} </span>
+  </li>
+  <li class="list-group-item px-0">
+    <span class="h6 fw-light"
+      ><i class="fas fa-fw fa-headphones text-primary me-1 me-sm-3"></i
+      >Téléphone :</span
+    >
+    <span>{{ instructor?.phone }} </span>
+  </li>
+  <!--   <li class="list-group-item px-0">
+    <span class="h6 fw-light"
+      ><i class="fas fa-fw fa-globe text-primary me-1 me-sm-3"></i>Site web
+      :</span
+    >
+    <span> {{ credits.website }}</span>
+  </li> -->
+</ul>

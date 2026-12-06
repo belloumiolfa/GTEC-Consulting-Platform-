@@ -1,0 +1,4 @@
+package GETEC.example.GTEC.Controllers;
+
+public class MessageController {
+}

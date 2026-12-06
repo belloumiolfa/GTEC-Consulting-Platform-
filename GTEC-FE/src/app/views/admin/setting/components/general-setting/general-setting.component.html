@@ -1,0 +1,80 @@
+<div class="card shadow">
+  <div class="card-header border-bottom">
+    <h5 class="card-header-title">Paramètres généraux</h5>
+  </div>
+
+  <div class="card-body">
+    <form class="row g-4">
+      <div class="col-12">
+        <label class="form-label">URL principale du site</label>
+        <input type="text" class="form-control" placeholder="Site URL" />
+        <div class="form-text">
+          Définissez l’URL principale de votre site web.
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label">Sélectionner la devise</label>
+        <select
+          selectFormInput
+          class="form-select js-choice z-index-9 border-0 bg-light"
+          aria-label=".form-select-sm"
+        >
+          <option value="">Sélectionner la devise</option>
+          <option>USD</option>
+          <option>Roupie indienne</option>
+          <option>Euro</option>
+          <option>Livre sterling</option>
+        </select>
+        <div class="form-text">Choisissez la devise en fonction du pays.</div>
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label">Sélectionner la langue</label>
+        <select
+          selectFormInput
+          class="form-select js-choice z-index-9 border-0 bg-light"
+          aria-label=".form-select-sm"
+        >
+          <option value="">Sélectionner la langue</option>
+          <option>Anglais</option>
+          <option>Hindi</option>
+          <option>Allemand</option>
+          <option>Espagnol</option>
+        </select>
+        <div class="form-text">Choisissez la langue en fonction du pays.</div>
+      </div>
+
+      <div class="col-lg-3">
+        <label class="form-label">Mode maintenance </label>
+        <div class="form-check form-switch form-check-lg mb-0">
+          <input
+            class="form-check-input mt-0 price-toggle me-2"
+            type="checkbox"
+            id="flexSwitchCheckDefault"
+          />
+          <label class="form-check-label mt-1" for="flexSwitchCheckDefault"
+            >Mettre le site hors ligne</label
+          >
+        </div>
+      </div>
+
+      <div class="col-lg-9">
+        <label class="form-label">Texte de maintenance</label>
+        <textarea class="form-control" rows="3"></textarea>
+        <div class="form-text">
+          Connexion administrateur pendant le mode maintenance :
+          <a href="javascript:void(0);" class="ms-2"
+            >http://example.xyz/admin/login</a
+          >
+        </div>
+      </div>
+
+      <div class="d-sm-flex justify-content-end">
+        <button type="button" class="btn btn-primary mb-0 rounded-5">
+          Mettre à jour
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="modal-header bg-dark">
+  <h5 class="modal-title text-white" id="appDetaillabel">
+    Confirmer ou Annuler
+  </h5>
+  <button
+    type="button"
+    class="btn btn-sm btn-light mb-0 ms-auto rounded-5"
+    (click)="activeModal.dismiss()"
+  >
+    <i class="bi bi-x-lg"></i>
+  </button>
+</div>
+
+<div class="modal-body p-5">
+  <p>Êtes-vous sûr de vouloir confirmer cette action ?</p>
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-success-soft my-0 rounded-5"
+    (click)="activeModal.close(true)"
+  >
+    Confirmer
+  </button>
+  <button
+    type="button"
+    class="btn btn-danger-soft my-0 rounded-5"
+    (click)="activeModal.dismiss()"
+  >
+    Annuler
+  </button>
+</div>

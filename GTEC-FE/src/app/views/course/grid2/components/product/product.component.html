@@ -1,0 +1,104 @@
+<div class="row g-4">
+  @for (item of courses; track $index) {
+    <div [class]="col">
+      <app-course-card [item]="item" />
+    </div>
+    <!-- <div [class]="'col-sm-6' + col">
+      <div class="card shadow h-100">
+        <img
+          *ngIf="courseImageUrl(item); else defaultImage"
+          [src]="courseImageUrl(item)"
+          class="rounded"
+          alt="{{ item?.courseData?.title }}"
+        />
+        <ng-template #defaultImage>
+          <img
+            src="assets/images/courses/4by3/01.jpg"
+            class="rounded"
+            alt="default course image"
+          />
+        </ng-template>
+        <div class="card-body pb-0">
+          <div class="d-flex justify-content-between mb-2">
+            <a
+              [routerLink]="'/course/detail-adv/' + item.id"
+              class="badge bg-opacity-10 bg-primary text-primary"
+              >{{ item.courseData?.level }}</a
+            >
+            <a
+              (click)="toggleFavorite(item?.id)"
+              [ngClass]="
+                isFavorite(item?.id) ? 'text-danger' : 'h6 fw-light mb-0'
+              "
+            >
+              <i
+                [ngClass]="
+                  isFavorite(item?.id) ? 'fas fa-heart' : 'far fa-heart'
+                "
+              ></i>
+            </a>
+          </div>
+
+          <h5 class="card-title">
+            <a [routerLink]="'/course/detail-adv/' + item.id">{{
+              item.courseData?.title
+            }}</a>
+          </h5>
+
+          <ul class="list-inline mb-0">
+            <ng-template #t let-fill="fill">
+              <i class="far fa-star text-warning me-1">
+                @if (fill > 0) {
+                  <i
+                    class="fas fa-star text-warning filled"
+                    [style.width.%]="fill"
+                  ></i>
+                }
+              </i>
+            </ng-template>
+
+            <ngb-rating
+              [rate]="4.5"
+              [starTemplate]="t"
+              [readonly]="true"
+              [max]="5"
+            />
+            <li class="list-inline-item ms-2 h6 fw-light mb-0">4.5/5.0</li>
+          </ul>
+        </div>
+
+        <div class="card-footer pt-0 pb-3">
+          <hr />
+          <div class="d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="far fa-clock text-danger me-2"></i
+              >{{ calculateTotalDuration(item.chapters) }}</span
+            >
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-table text-orange me-2"></i
+              >{{ item.courseData?.places }} places</span
+            >
+          </div>
+        </div>
+      </div>
+    </div> -->
+  }
+</div>
+
+<!-- <div class="col-12">
+  <nav class="mt-4 d-flex justify-content-center" aria-label="navigation">
+    <ngb-pagination
+      [collectionSize]="60"
+      [maxSize]="2"
+      [page]="2"
+      class="pagination pagination-primary-soft d-inline-block d-md-flex mb-0"
+    >
+      <ng-template ngbPaginationPrevious
+        ><i class="fas fa-angle-double-left"></i>
+      </ng-template>
+      <ng-template ngbPaginationNext
+        ><i class="fas fa-angle-double-right"></i>
+      </ng-template>
+    </ngb-pagination>
+  </nav>
+</div> -->

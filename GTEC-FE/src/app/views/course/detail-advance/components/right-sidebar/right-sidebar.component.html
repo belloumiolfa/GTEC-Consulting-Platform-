@@ -1,0 +1,274 @@
+<div data-sticky data-margin-top="80" data-sticky-for="768">
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-12">
+      <div class="card card-body border p-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <!--           <h3 class="fw-bold mb-0 me-2">
+            {{ currency }}{{ course?.courseData?.price }} {{ currency
+            }}{{ course?.courseData?.discount }}
+          </h3>
+          <div class="discount">ssss</div>  -->
+          <div class="discount text-center mx-auto">
+            <span
+              class="text-muted text-decoration-line-through d-block"
+              *ngIf="course?.courseData?.discount"
+            >
+              {{ currency }} {{ course?.courseData?.price }}
+            </span>
+
+            <span class="d-block" *ngIf="course?.courseData?.discount"
+              >-{{ course?.courseData?.discount }}%</span
+            >
+
+            <h3 class="fw-bold mb-0">
+              {{ currency }}
+              {{
+                course?.courseData?.discount
+                  ? course?.courseData?.price! -
+                    (course?.courseData?.price! *
+                      course?.courseData?.discount!) /
+                      100
+                  : course?.courseData?.price
+              }}
+            </h3>
+          </div>
+
+          <!--   <div ngbDropdown placement="bottom-end" class="dropdown">
+            <a
+              ngbDropdownToggle
+              class="btn btn-sm btn-light rounded-5 mb-0 small arrow-none"
+              role="button"
+              id="dropdownShare"
+            >
+              <i class="fas fa-fw fa-share-alt"></i>
+            </a>
+
+            <ul
+              ngbDropdownMenu
+              class="dropdown-menu dropdown-w-sm dropdown-menu-end min-w-auto shadow rounded"
+              aria-labelledby="dropdownShare"
+            >
+              <li>
+                <a class="dropdown-item" href="javascript:void(0);"
+                  ><i class="fab fa-twitter-square me-2"></i>Twitter</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="javascript:void(0);"
+                  ><i class="fab fa-facebook-square me-2"></i>Facebook</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="javascript:void(0);"
+                  ><i class="fab fa-linkedin me-2"></i>LinkedIn</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="javascript:void(0);"
+                  ><i class="fas fa-copy me-2"></i>Copy link</a
+                >
+              </li>
+            </ul>
+          </div> 
+          
+          -->
+        </div>
+
+        <div
+          class="mt-3 d-grid"
+          *ngIf="user === null || user?.roles?.includes('STUDENT')"
+        >
+          <a
+            (click)="handleAddToCart(course?.id)"
+            *ngIf="showEnrollButton(course)"
+            class="btn btn-outline-success rounded-5"
+          >
+            <i [ngClass]="'bi bi-cart3 fa-fw'"></i>
+            Ajouter au panier</a
+          >
+          <a
+            (click)="addToCartAndGo(course?.id)"
+            *ngIf="showEnrollButton(course)"
+            class="btn btn-outline-info rounded-5"
+          >
+            <!-- <i [ngClass]="'bi bi-cart3 fa-fw'"></i> -->
+            Acheter</a
+          >
+          <!--     [routerLink]="'/book-class/' + course?.id" -->
+          <a
+            (click)="toggleFavorite(course?.id)"
+            [ngClass]=""
+            class="btn btn-primary rounded-5"
+          >
+            <i
+              [ngClass]="
+                isFavorite(course?.id) ? 'fas fa-heart' : 'far fa-heart'
+              "
+            ></i
+            >{{ !isFavorite(course?.id) ? ' Ajouter au favorie ' : '' }}
+          </a>
+          <!--  <a
+            (click)="onReserve(course?.id)"
+            class="btn btn-success rounded-5"
+            *ngIf="showEnrollButton(course)"
+            >Appliquer
+          </a>
+          <span
+            *ngIf="
+              !isEnrolled(course, user?.id!) && hasApplied(course, user?.id!)
+            "
+          >
+            {{ isFrench ? 'Candidature en cours' : 'Application pending' }}
+          </span> -->
+        </div>
+
+        <hr />
+
+        <h5 class="mb-3">Ce cours</h5>
+        <ul class="list-group list-group-borderless border-0">
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-fw fa-book-open text-primary"></i>Leçons
+            </span>
+            <span>{{ totalLessons(course?.chapters) }}</span>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-fw fa-clock text-primary"></i>Durée</span
+            >
+            <span>{{ calculateTotalDuration(course?.chapters) }}</span>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-fw fa-signal text-primary"></i>niveaux</span
+            >
+            <span>{{ getLevel(course?.courseData?.level) }}</span>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-fw fa-globe text-primary"></i>Langue
+            </span>
+            <span>
+              {{ getLanguageLabels(course?.courseData?.languages).join(', ') }}
+            </span>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-fw fa-user-clock text-primary"></i>Date
+              limite</span
+            >
+            <!--             <span>{{ getDeadline(course?.createdAt) }}</span>
+ -->
+            <span>{{
+              course?.courseData?.startDate | date: 'dd/MM/yyyy'
+            }}</span>
+          </li>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span class="h6 fw-light mb-0"
+              ><i class="fas fa-fw fa-medal text-primary"></i>Certificat :
+              Oui</span
+            >
+            <span>Oui</span>
+          </li>
+        </ul>
+
+        <hr />
+
+        <div class="d-sm-flex align-items-center">
+          <!--  <div class="avatar avatar-xl">
+            <img
+              class="avatar-img rounded-circle"
+              src="assets/images/avatar/05.jpg"
+              alt="avatar"
+            />
+          </div>
+          <div class="ms-sm-3 mt-2 mt-sm-0">
+            <h5 class="mb-0">
+              <a href="javascript:void(0);">By Jacqueline Miller</a>
+            </h5>
+            <p class="mb-0 small">Fondateur de GTEC Consulting</p>
+          </div> -->
+          @if (course?.courseData?.instructor?.id) {
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-xs flex-shrink-0">
+                <img
+                  class="avatar-img rounded-circle"
+                  [src]="
+                    course?.courseData?.instructor?.photo
+                      ? this.basicUrl + course?.courseData?.instructor?.photo
+                      : 'assets/images/avatar/13.png'
+                  "
+                  alt="avatar"
+                />
+              </div>
+              <div class="ms-2">
+                <h6 class="mb-0 fw-light">
+                  {{ course?.courseData?.instructor?.firstName }}
+                </h6>
+              </div>
+            </div>
+          } @else {
+            <div class="avatar avatar-xl">
+              <img
+                class="avatar-img rounded-circle"
+                src="assets/images/avatar/13.png"
+                alt="avatar"
+              />
+            </div>
+            <!--  <button class="btn btn-sm btn-outline-primary rounded-5">
+              Ajouter
+            </button> -->
+          }
+        </div>
+
+        <div
+          class="d-sm-flex justify-content-sm-between align-items-center mt-0 mt-sm-2"
+        >
+          <ul class="list-inline mb-0">
+            <ng-template #t let-fill="fill">
+              <i class="far fa-star text-warning me-1">
+                @if (fill > 0) {
+                  <i
+                    class="fas fa-star text-warning filled"
+                    [style.width.%]="fill"
+                  ></i>
+                }
+              </i>
+            </ng-template>
+
+            <ngb-rating
+              [rate]="4.5"
+              [starTemplate]="t"
+              [readonly]="true"
+              [max]="5"
+            />
+
+            <li class="list-inline-item ms-2 h6 fw-light mb-0">4.5/5.0</li>
+          </ul>
+
+          <!--   <button class="btn btn-sm btn-primary mb-0 mt-2 mt-sm-0 rounded-5">
+            Suivre
+          </button> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-12">
+      <div class="card card-body border p-4">
+        <h4 class="mb-3">Tags populaires</h4>
+        <ul class="list-inline mb-0">
+          <li
+            class="list-inline-item"
+            *ngFor="let item of course?.courseInfos?.keywords"
+          >
+            <a
+              class="btn btn-outline-light btn-sm rounded-5"
+              href="javascript:void(0);"
+              >{{ item }}</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

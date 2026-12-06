@@ -1,0 +1,167 @@
+<div class="row mb-3">
+  <div class="col-12">
+    <h1 class="h3 mb-2 mb-sm-0">Demandes des formateurs</h1>
+  </div>
+</div>
+
+<div class="card bg-transparent border">
+  <div class="card-header bg-light border-bottom">
+    <div class="row g-3 align-items-center justify-content-between">
+      <div class="col-md-8">
+        <form class="rounded position-relative">
+          <input
+            class="form-control bg-body"
+            type="search"
+            placeholder="Recherche  "
+            aria-label="Search"
+          />
+          <button
+            class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
+            type="submit"
+          >
+            <i class="fas fa-search fs-6"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="col-md-3">
+        <form>
+          <select
+            selectFormInput
+            class="form-select js-choice border-0 z-index-9 bg-transparent"
+            aria-label=".form-select-sm"
+          >
+            <option value="">Trier par</option>
+            <option>Le plus récent</option>
+            <option>Le plus ancien</option>
+            <option>Accepté</option>
+            <option>Rejeté</option>
+          </select>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive border-0">
+      <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+        <thead>
+          <tr>
+            <th scope="col" class="border-0 rounded-start">Nom du formateur</th>
+            <th scope="col" class="border-0">Profession</th>
+            <th scope="col" class="border-0">Date de la demande</th>
+            <th scope="col" class="border-0 rounded-end">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of requests$; track $index) {
+            <tr>
+              <td>
+                <div class="d-flex align-items-center position-relative">
+                  <div class="avatar avatar-md">
+                    <img
+                      class="rounded-circle"
+                      [src]="
+                        item?.photo
+                          ? basicUrl + item.photo
+                          : 'assets/images/avatar/13.png'
+                      "
+                      alt="avatar"
+                    />
+                  </div>
+                  <div class="mb-0 ms-2">
+                    <h6 class="mb-0">
+                      <a href="javascript:void(0);" class="stretched-link"
+                        >{{ item.firstName }} {{ item.lastName }}</a
+                      >
+                    </h6>
+                  </div>
+                </div>
+              </td>
+
+              <td class="text-center text-sm-start">
+                <h6 class="mb-0">{{ item.profession }}</h6>
+              </td>
+
+              <td>{{ item.createdAt | date: 'dd/MM/yyyy' }}</td>
+
+              <td>
+                @if (item.status == 'PENDING') {
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-success-soft me-1 mb-1 mb-lg-0 rounded-5"
+                    (click)="toggeleStatus(item.id, 'APPROVED')"
+                    >Accepter
+                  </a>
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-secondary-soft me-1 mb-1 mb-lg-0 ms-1 rounded-5"
+                    (click)="toggeleStatus(item.id, 'REJECTED')"
+                    >Rejeter
+                  </a>
+                } @else {
+                  <a
+                    href="javascript:void(0);"
+                    class="btn me-1 mb-1 mb-md-0 disabled rounded-5"
+                    [ngClass]="{
+                      'btn-success': item.status == 'APPROVED',
+                      'btn-secondary': item.status == 'REJECTED',
+                    }"
+                    >{{ item.status }}</a
+                  >
+
+                  @if (item.status == 'APPROVED') {
+                    <a
+                      href="javascript:void(0);"
+                      class="btn btn-secondary-soft me-1 mb-1 mb-lg-0 ms-1 rounded-5"
+                      (click)="toggeleStatus(item.id, 'REJECTED')"
+                      >Rejeter
+                    </a>
+                  } @else if (item.status == 'REJECTED') {
+                    <a
+                      href="javascript:void(0);"
+                      class="btn btn-success-soft me-1 mb-1 mb-lg-0 rounded-5"
+                      (click)="toggeleStatus(item.id, 'APPROVED')"
+                      >Accepter
+                    </a>
+                  }
+                }
+                <a
+                  href="javascript:void(0);"
+                  class="btn btn-info-soft me-1 mb-0 ms-1 rounded-5"
+                  (click)="openModal(item.id)"
+                  >Voir
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- <div class="card-footer bg-transparent pt-0">
+    <div class="d-sm-flex justify-content-sm-between align-items-sm-center">
+      <p class="mb-0 text-center text-sm-start">
+        Affichage de 1 à 8 sur 20 entrées
+      </p>
+
+      <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
+        <ngb-pagination
+          [collectionSize]="30"
+          [page]="2"
+          size="sm"
+          class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0"
+        >
+          <ng-template ngbPaginationPrevious
+            ><i class="fas fa-angle-left"></i>
+          </ng-template>
+          <ng-template ngbPaginationNext
+            ><i class="fas fa-angle-right"></i>
+          </ng-template>
+        </ngb-pagination>
+      </nav>
+    </div>
+  </div> -->
+</div>

@@ -1,0 +1,540 @@
+<div
+  id="step-1"
+  role="tabpanel"
+  class="content fade"
+  aria-labelledby="steppertrigger1"
+>
+  <h4>Détails du cours</h4>
+
+  <hr />
+  <form [formGroup]="courseDataForm" (ngSubmit)="onSave()">
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <label for="courseDataTitle" class="form-label">Titre du cours *</label>
+        <input
+          class="form-control"
+          formControlName="title"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['title'].errors) ||
+              (error$ | async)?.['title'],
+          }"
+          type="text"
+          id="courseDataTitle"
+          placeholder="Entrer Titre du cours"
+          value=" "
+        />
+        <div
+          *ngIf="(error$ | async)?.['title']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['title'] }}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <label for="courseDataStartsDate" class="form-label"
+          >Date de début *</label
+        >
+        <div class="row g-2 g-sm-4">
+          <div class="col-4">
+            <select
+              selectFormInput
+              class="form-select js-choice z-index-9 border-0 bg-light"
+              formControlName="startDay"
+              aria-label="Jour"
+            >
+              <option value="">Date</option>
+              <option
+                *ngFor="let d of [].constructor(31); let i = index"
+                [value]="i + 1"
+              >
+                {{ i + 1 }}
+              </option>
+            </select>
+          </div>
+          <div class="col-4">
+            <select
+              selectFormInput
+              class="form-select js-choice z-index-9 border-0 bg-light"
+              formControlName="startMonth"
+              aria-label="Mois"
+            >
+              <option value="">Month</option>
+              <option *ngFor="let item of months" [value]="item.value">
+                {{ item.label }}
+              </option>
+            </select>
+          </div>
+          <div class="col-4">
+            <select
+              selectFormInput
+              class="form-select js-choice z-index-9 border-0 bg-light"
+              formControlName="startYear"
+              aria-label="Année"
+            >
+              <option value="">Year</option>
+              <option *ngFor="let year of years" [value]="year">
+                {{ year }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <!-- <div
+          *ngIf="
+            (error$ | async)?.['startDay'] ||
+            (error$ | async)?.['startMonth'] ||
+            (error$ | async)?.['startYear']
+          "
+          class="invalid-feedback d-block"
+        >
+          {{
+            (error$ | async)?.['startDay'] ||
+              (error$ | async)?.['startMonth'] ||
+              (error$ | async)?.['startYear'] ||
+              'Veuillez saisir un jour, un mois et une année valides.'
+          }}
+        </div> -->
+        <div
+          *ngIf="
+            submitted &&
+            (form['startDay'].errors ||
+              form['startMonth'].errors ||
+              form['startYear'].errors)
+          "
+          class="invalid-feedback d-block"
+        >
+          Veuillez saisir un jour, un mois et une année valides.
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <label for="courseDataStartsDate" class="form-label"
+          >Type du cour *</label
+        >
+        <div class="d-flex">
+          <div class="form-check radio-bg-light me-4">
+            <input
+              class="form-check-input"
+              type="radio"
+              [value]="'PRIVATE'"
+              formControlName="courseType"
+              id="flexRadioSalutation1"
+              checked
+            />
+            <label class="form-check-label" for="flexRadioSalutation1">
+              Particulier
+            </label>
+          </div>
+          <div class="form-check radio-bg-light me-4">
+            <input
+              class="form-check-input"
+              type="radio"
+              [value]="'COMPANY'"
+              formControlName="courseType"
+              id="flexRadioSalutation2"
+            />
+            <label class="form-check-label" for="flexRadioSalutation2">
+              Entreprise
+            </label>
+          </div>
+        </div>
+        <div
+          *ngIf="(error$ | async)?.['courseType']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['courseType'] }}
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label for="courseDataShortDesc" class="form-label"
+          >Description courte *</label
+        >
+        <textarea
+          class="form-control"
+          formControlName="shortDescription"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['shortDescription'].errors) ||
+              (error$ | async)?.['shortDescription'],
+          }"
+          rows="2"
+          id="courseDataShortDesc"
+          placeholder="Enter description courte "
+        >
+        </textarea>
+        <div
+          *ngIf="(error$ | async)?.['shortDescription']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['shortDescription'] }}
+        </div>
+      </div>
+
+      <div
+        class="col-md-4 d-flex align-items-center justify-content-start mt-5"
+      >
+        <div class="form-check form-switch form-check-md">
+          <input
+            id="coursefeatured"
+            class="form-check-input"
+            formControlName="featured"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['featured'].errors) ||
+                (error$ | async)?.['featured'],
+            }"
+            type="checkbox"
+            id="checkPrivacy1"
+          />
+          <label
+            for="coursefeatured"
+            class="form-check-label"
+            for="checkPrivacy1"
+            >Cocher pour mettre en avant ce cours
+          </label>
+          <div
+            *ngIf="(error$ | async)?.['featured']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['featured'] }}
+          </div>
+        </div>
+      </div>
+      <div
+        class="col-md-4 d-flex align-items-center justify-content-start mt-5"
+      >
+        <div class="form-check form-switch form-check-md">
+          <input
+            id="coursefuture"
+            class="form-check-input"
+            formControlName="future"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['future'].errors) ||
+                (error$ | async)?.['future'],
+            }"
+            type="checkbox"
+            id="checkPrivacy1"
+          />
+          <label for="coursefuture" class="form-check-label" for="checkPrivacy1"
+            >Cocher pour mettre ce cours au liste de future
+          </label>
+          <div
+            *ngIf="(error$ | async)?.['future']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['future'] }}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label for="courseCategory" class="form-label"
+          >Catégorie du cours *</label
+        >
+        <select
+          id="courseCategory"
+          selectFormInput
+          formControlName="category"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['category'].errors) ||
+              (error$ | async)?.['category'],
+          }"
+          class="form-select js-choice border-1 z-index-9 bg-transparent"
+          aria-label="Sélectionner la catégorie"
+          data-search-enabled="true"
+          data-remove-item-button="true"
+        >
+          <option value="">Sélectionner la catégorie</option>
+          <option *ngFor="let categ of categories" [value]="categ.key">
+            {{ isFrench ? categ.label.fr : categ.label.en }}
+          </option>
+        </select>
+        <div
+          *ngIf="(error$ | async)?.['category']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['category'] }}
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="courselevel" class="form-label">Niveau du cours *</label>
+        <select
+          id="courselevel"
+          selectFormInput
+          formControlName="level"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['level'].errors) ||
+              (error$ | async)?.['level'],
+          }"
+          class="form-select js-choice border-1 z-index-9 bg-transparent"
+          aria-label="Sélectionner la catégorie"
+          data-search-enabled="true"
+          data-remove-item-button="true"
+        >
+          <option value="">Sélectionnez le niveau du cours</option>
+          <option *ngFor="let level of levels" [ngValue]="level.value">
+            {{ isFrench ? level.label_fr : level.label_en }}
+          </option>
+        </select>
+        <div
+          *ngIf="(error$ | async)?.['level']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['level'] }}
+        </div>
+      </div>
+
+      <!--   <div class="col-md-6">
+        <label for="courseCategory" class="form-label">Niveau du cours *</label>
+        <select
+          id="courselanguages"
+          selectFormInput
+          multiple="multiple"
+          formControlName="languages"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['languages'].errors) ||
+              (error$ | async)?.['languages'],
+          }"
+          class="form-select js-choice border-1 z-index-9 bg-transparent"
+          aria-label="Sélectionner la catégorie"
+          data-search-enabled="true"
+          data-remove-item-button="true"
+        >
+          <option value="">Sélectionner la langue</option>
+          <option *ngFor="let lang of languages" [value]="lang.value">
+            {{ isFrench ? lang.label_fr : lang.label_en }}
+          </option>
+        </select>
+        <div
+          *ngIf="(error$ | async)?.['languages']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['languages'] }}
+        </div>
+      </div> -->
+
+      <div class="col-md-6">
+        <label for="courseLanguages" class="form-label">Langues</label>
+        <select
+          id="courseLanguages"
+          selectFormInput
+          multiple="multiple"
+          [options]="{ removeItems: true, removeItemButton: true }"
+          data-max-item-count="3"
+          aria-label="Sélectionner les langues"
+          data-search-enabled="true"
+          data-remove-item-button="true"
+          formControlName="languages"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['languages'].errors) ||
+              (error$ | async)?.['languages'],
+          }"
+          class="form-select js-choice border-0 z-index-9 bg-transparent"
+        >
+          <option value="">Sélectionner la langue</option>
+          <option *ngFor="let lang of languages" [value]="lang.value">
+            {{ isFrench ? lang.label_fr : lang.label_en }}
+          </option>
+        </select>
+        <div
+          *ngIf="(error$ | async)?.['languages']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['languages'] }}
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="coursePlaces" class="form-label">Nombre de place</label>
+        <input
+          formControlName="places"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['places'].errors) ||
+              (error$ | async)?.['places'],
+          }"
+          class="form-control"
+          type="number"
+          id="coursePlaces"
+          placeholder="Entrer Nombre total de places"
+          value="82"
+        />
+        <div
+          *ngIf="(error$ | async)?.['places']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['places'] }}
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="coursePrice" class="form-label">Prix du cours *</label>
+        <input
+          formControlName="price"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['price'].errors) ||
+              (error$ | async)?.['price'],
+          }"
+          type="text"
+          class="form-control"
+          id="coursePrice"
+          placeholder="Entrer Prix du cours"
+          value="{{ currency }}350"
+        />
+        <div
+          *ngIf="(error$ | async)?.['price']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['price'] }}
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="courseDiscount" class="form-label">Prix remisé</label>
+        <input
+          formControlName="discount"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['discount'].errors) ||
+              (error$ | async)?.['discount'],
+          }"
+          class="form-control"
+          type="text"
+          id="courseDiscount"
+          placeholder="Entrer le Prix remisé"
+          value="60%"
+        />
+        <div
+          *ngIf="(error$ | async)?.['discount']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['discount'] }}
+        </div>
+        <div class="col-12 mt-1 mb-0">
+          <div class="form-check small mb-0">
+            <input
+              formControlName="discountActive"
+              [ngClass]="{
+                'is-invalid':
+                  (submitted && form['discountActive'].errors) ||
+                  (error$ | async)?.['discountActive'],
+              }"
+              class="form-check-input"
+              type="checkbox"
+              id="courseDiscountActive"
+              checked
+            />
+            <label
+              for="activeDiscount"
+              class="form-check-label"
+              for="courseDiscountActive"
+            >
+              Activer cette remise
+            </label>
+            <div
+              *ngIf="(error$ | async)?.['discountActive']"
+              class="invalid-feedback d-block"
+            >
+              {{ (error$ | async)?.['discountActive'] }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label for="courseDescription" class="form-label"
+          >Ajouter une description</label
+        >
+        <quill-editor
+          formControlName="description"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['description'].errors) ||
+              (error$ | async)?.['description'],
+          }"
+          [placeholder]="'Écrivez ici...'"
+          theme="snow"
+          class="h-400px w-100"
+          id="courseDescription"
+        >
+          <div
+            class="bg-light border border-bottom-0 rounded-top py-3"
+            id="quilltoolbar"
+            quill-editor-toolbar
+          >
+            <span class="ql-formats">
+              <select class="ql-size"></select>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-bold"></button>
+              <button class="ql-italic"></button>
+              <button class="ql-underline"></button>
+              <button class="ql-strike"></button>
+            </span>
+            <span class="ql-formats">
+              <select class="ql-color"></select>
+              <select class="ql-background"></select>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-code-block"></button>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-list" value="ordered"></button>
+              <button class="ql-list" value="bullet"></button>
+              <button class="ql-indent" value="-1"></button>
+              <button class="ql-indent" value="+1"></button>
+            </span>
+            <span class="ql-formats">
+              <button class="ql-link"></button>
+              <!--  <button class="ql-image"></button>     -->
+            </span>
+            <span class="ql-formats">
+              <button class="ql-clean"></button>
+            </span>
+          </div>
+        </quill-editor>
+
+        <div
+          *ngIf="(error$ | async)?.['description']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['description'] }}
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end mt-3">
+        <button
+          *ngIf="!formSavedSuccessfully"
+          class="btn btn-primary mb-0 rounded-5"
+          type="submit"
+          [disabled]="courseDataForm.invalid"
+        >
+          <ng-container *ngIf="loading$ | async; else courseData">
+            <span
+              class="spinner-border spinner-border-sm"
+              role="status"
+              aria-hidden="true"
+            ></span>
+          </ng-container>
+          <ng-template #courseData> Sauvegarder </ng-template>
+        </button>
+        <!-- ✅ New Button: Show only if form was successfully submitted -->
+        <button
+          *ngIf="formSavedSuccessfully"
+          class="btn btn-success mb-0 ms-3 rounded-5 next-btn"
+          type="button"
+        >
+          Suivant
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

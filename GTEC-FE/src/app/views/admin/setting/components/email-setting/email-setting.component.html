@@ -1,0 +1,138 @@
+<div class="card shadow">
+  <div class="card-header border-bottom">
+    <h5 class="card-header-title mb-0">Paramètres email</h5>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-xl-8">
+        <label class="form-label">Choisir le type d’envoi d’email</label>
+        <div class="d-sm-flex justify-content-sm-between align-items-center">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="flexRadioEmail"
+              id="flexRadioEmail1"
+            />
+            <label class="form-check-label" for="flexRadioEmail1"
+              >Envoyer un e-mail</label
+            >
+          </div>
+
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="flexRadioEmail"
+              id="flexRadioEmail2"
+              checked
+            />
+            <label class="form-check-label" for="flexRadioEmail2"
+              >Mail SMTP</label
+            >
+          </div>
+
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="flexRadioEmail"
+              id="flexRadioEmail3"
+            />
+            <label class="form-check-label" for="flexRadioEmail3">Mail</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">SMTP HOST</label>
+        <input type="text" class="form-control" />
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <label class="form-label">Port SMTP</label>
+        <input type="text" class="form-control" />
+      </div>
+
+      <div class="col-md-6 col-xl-3">
+        <label class="form-label">Sécurité SMTP (SSL/TLS)</label>
+        <input type="text" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Nom d’utilisateur SMTP</label>
+        <input type="text" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Mot de passe SMTP</label>
+        <input type="password" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Adresse e-mail de l’expéditeur</label>
+        <input type="email" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Nom de l’expéditeur</label>
+        <input type="email" class="form-control" />
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label">Envoyer l’e-mail à</label>
+        <select
+          selectFormInput
+          class="form-select js-choice z-index-9 border-0 bg-light"
+          aria-label=".form-select-sm"
+        >
+          <option value="">Envoyer un e-mail à</option>
+          <option>Tous les administrateurs</option>
+          <option>Formateurs</option>
+          <option>Étudiants</option>
+          <option>Visiteurs</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label"> E-mail externe</label>
+        <input type="email" class="form-control" />
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="d-sm-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Modifier le modèle d'e-mail</h5>
+        <a
+          href="javascript:void(0);"
+          class="btn btn-sm btn-primary mb-0 rounded-5"
+          >Ajouter un modèle
+        </a>
+      </div>
+
+      @for (item of templates; track $index) {
+        <div class="col-md-6 col-xxl-4">
+          <div
+            class="bg-light rounded-3 d-flex justify-content-between align-items-center p-2"
+          >
+            <h6 class="mb-0">
+              <a href="javascript:void(0);">{{ item }}</a>
+            </h6>
+            <a
+              href="javascript:void(0);"
+              class="btn btn-sm btn-round btn-dark flex-shrink-0 mb-0"
+              ><i class="far fa-edit fa-fw"></i
+            ></a>
+          </div>
+        </div>
+      }
+
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-primary mb-0 rounded-5">
+          Mise à jour
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

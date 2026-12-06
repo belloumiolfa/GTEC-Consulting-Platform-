@@ -1,0 +1,160 @@
+<div class="card shadow">
+  <div
+    class="card-header border-bottom d-sm-flex justify-content-between align-items-center"
+  >
+    <h5 class="card-header-title mb-0">Liens des réseaux sociaux</h5>
+
+    <div>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-secondary me-2 rounded-5"
+        (click)="onReset()"
+      >
+        Réinitialiser
+      </button>
+
+      <button
+        type="submit"
+        form="socialForm"
+        class="btn btn-sm btn-primary rounded-5"
+      >
+        Mettre à jour
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <form
+      id="socialForm"
+      class="row g-4"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+    >
+      <!-- FACEBOOK -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-facebook text-facebook me-2"></i>
+          Lien Facebook
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="facebook"
+          placeholder="https://facebook.com/votrepage"
+        />
+      </div>
+
+      <!-- INSTAGRAM -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-instagram text-instagram me-2"></i>
+          Lien Instagram
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="instagram"
+          placeholder="https://instagram.com/votreprofil"
+        />
+      </div>
+
+      <!-- TWITTER -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-twitter text-twitter me-2"></i>
+          Lien Twitter / X
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="twitter"
+          placeholder="https://twitter.com/votrecompte"
+        />
+      </div>
+
+      <!-- YOUTUBE -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-youtube text-youtube me-2"></i>
+          Lien YouTube
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="youtube"
+          placeholder="https://youtube.com/@votrechaine"
+        />
+      </div>
+
+      <!-- TIKTOK -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-tiktok text-tiktok me-2"></i>
+          Lien TikTok
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="tiktok"
+          placeholder="https://tiktok.com/@votreprofil"
+        />
+      </div>
+
+      <!-- TELEGRAM -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-telegram text-telegram me-2"></i>
+          Lien Telegram
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="telegram"
+          placeholder="https://t.me/votre_canal"
+        />
+      </div>
+
+      <!-- PINTEREST -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-pinterest text-pinterest me-2"></i>
+          Lien Pinterest
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="pinterest"
+          placeholder="https://pinterest.com/votrecompte"
+        />
+      </div>
+
+      <!-- REDDIT -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-reddit text-reddit me-2"></i>
+          Lien Reddit
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="reddit"
+          placeholder="https://reddit.com/r/votresubreddit"
+        />
+      </div>
+
+      <!-- DISCORD -->
+      <div class="col-sm-6">
+        <label class="form-label">
+          <i class="fab fa-discord text-discord me-2"></i>
+          Lien Discord
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="discord"
+          placeholder="https://discord.gg/votre_invite"
+        />
+      </div>
+    </form>
+  </div>
+</div>

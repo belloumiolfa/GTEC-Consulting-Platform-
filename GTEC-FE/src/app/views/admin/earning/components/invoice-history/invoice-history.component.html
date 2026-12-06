@@ -1,0 +1,137 @@
+<div class="card bg-transparent border">
+  <div class="card-header bg-light border-bottom">
+    <h5 class="mb-0">Historique des factures</h5>
+  </div>
+
+  <div class="card-body pb-0">
+    <div class="table-responsive border-0">
+      <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+        <thead>
+          <tr>
+            <th scope="col" class="border-0 rounded-start">ID Facture</th>
+            <th scope="col" class="border-0">Formation(s)</th>
+            <th scope="col" class="border-0">Date</th>
+            <th scope="col" class="border-0">Moyen de paiement</th>
+            <th scope="col" class="border-0">Montant</th>
+            <th scope="col" class="border-0">Statut</th>
+            <th scope="col" class="border-0 rounded-end">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of billingList; track item.paymentId) {
+            <tr>
+              <!-- ID -->
+              <td>#{{ item.paymentId }}</td>
+
+              <!-- Formations -->
+              <td>
+                <h6 class="table-responsive-title mb-0">
+                  {{ item.courseName }}
+                </h6>
+              </td>
+
+              <!-- Date -->
+              <td>
+                {{ item.date | date: 'dd/MM/yyyy' }}
+              </td>
+
+              <!-- Moyen de paiement (logos) -->
+              <td>
+                @if (item.paymentMethod === 'VISA') {
+                  <img
+                    src="assets/images/client/visa.svg"
+                    class="h-40px"
+                    alt="Carte Visa"
+                    ngbTooltip="Paiement par carte Visa"
+                  />
+                } @else if (item.paymentMethod === 'MASTERCARD') {
+                  <img
+                    src="assets/images/client/mastercard.svg"
+                    class="h-40px"
+                    alt="Carte MasterCard"
+                    ngbTooltip="Paiement par carte MasterCard"
+                  />
+                } @else if (item.paymentMethod === 'AMEX') {
+                  <img
+                    src="assets/images/client/amex.svg"
+                    class="h-40px"
+                    alt="Carte American Express"
+                    ngbTooltip="Paiement par carte American Express"
+                  />
+                } @else {
+                  <img
+                    src="assets/images/client/stripe.svg"
+                    class="w-80px"
+                    alt="Paiement Stripe"
+                    ngbTooltip="Paiement sécurisé via Stripe"
+                  />
+                }
+              </td>
+
+              <!-- Montant -->
+              <td>{{ item.total | number: '1.2-2' }} €</td>
+
+              <!-- Statut -->
+              <td>
+                <span
+                  class="badge bg-opacity-10"
+                  [ngClass]="{
+                    'bg-success text-success': item.status === 'PAID',
+                    'bg-orange text-orange': item.status === 'PENDING',
+                    'bg-danger text-danger': item.status === 'CANCELLED',
+                  }"
+                >
+                  {{
+                    item.status === 'PAID'
+                      ? 'Payée'
+                      : item.status === 'PENDING'
+                        ? 'En attente'
+                        : 'Annulée'
+                  }}
+                </span>
+              </td>
+
+              <!-- Action -->
+              <td>
+                <a
+                  href="javascript:void(0);"
+                  class="btn btn-primary-soft btn-round me-1 mb-1 mb-md-0"
+                  ngbTooltip="Télécharger la facture"
+                  aria-label="Télécharger"
+                >
+                  <i class="bi bi-download"></i>
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer pagination (inchangé) -->
+  <!-- <div class="card-footer bg-transparent">
+    <div class="d-sm-flex justify-content-sm-between align-items-sm-center">
+      <p class="mb-0 text-center text-sm-start">
+        Affichage de 1 à {{ billingList.length }} entrées
+      </p>
+
+      <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
+        <ngb-pagination
+          [collectionSize]="billingList.length"
+          [page]="1"
+          size="sm"
+          class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0"
+        >
+          <ng-template ngbPaginationPrevious>
+            <i class="fas fa-angle-left"></i>
+          </ng-template>
+          <ng-template ngbPaginationNext>
+            <i class="fas fa-angle-right"></i>
+          </ng-template>
+        </ngb-pagination>
+      </nav>
+    </div>
+  </div> -->
+</div>

@@ -1,0 +1,81 @@
+<form
+  [formGroup]="onlineFrom"
+  (ngSubmit)="onSubmit()"
+  class="row g-4 g-sm-3 mt-2 mb-0"
+>
+  <div class="col-12">
+    <label class="form-label">Nom *</label>
+    <input
+      type="text"
+      formControlName="name"
+      class="form-control"
+      [ngClass]="{
+        'is-invalid':
+          (submitted && f.name.errors) || (error$ | async)?.['name'],
+      }"
+      aria-label="Nom"
+    />
+    <div *ngIf="(error$ | async)?.['name']" class="invalid-feedback d-block">
+      {{ (error$ | async)?.['name'] }}
+    </div>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Email *</label>
+    <input
+      type="email"
+      formControlName="email"
+      [ngClass]="{
+        'is-invalid':
+          (submitted && f.email.errors) || (error$ | async)?.['email'],
+      }"
+      class="form-control"
+    />
+    <div *ngIf="(error$ | async)?.['email']" class="invalid-feedback d-block">
+      {{ (error$ | async)?.['email'] }}
+    </div>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Numéro de téléphone *</label>
+    <input
+      type="text"
+      formControlName="phone"
+      [ngClass]="{
+        'is-invalid':
+          (submitted && f.phone.errors) || (error$ | async)?.['phone'],
+      }"
+      class="form-control"
+      aria-label="Numéro de téléphone "
+    />
+  </div>
+
+  <div class="col-12">
+    <label for="dedscription" class="form-label">Description courte *</label>
+    <textarea
+      class="form-control"
+      formControlName="description"
+      [ngClass]="{
+        'is-invalid':
+          (submitted && f.description.errors) ||
+          (error$ | async)?.['description'],
+      }"
+      rows="2"
+      id="dedscription"
+      placeholder="Enter description courte "
+    >
+    </textarea>
+    <div
+      *ngIf="(error$ | async)?.['description']"
+      class="invalid-feedback d-block"
+    >
+      {{ (error$ | async)?.['description'] }}
+    </div>
+  </div>
+
+  <div class="col-12 d-grid">
+    <button type="submit" class="btn btn-lg btn-primary mb-0 rounded-5">
+      Demander
+    </button>
+  </div>
+</form>

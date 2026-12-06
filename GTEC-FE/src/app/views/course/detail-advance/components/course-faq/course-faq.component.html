@@ -1,0 +1,17 @@
+<div class="card border rounded-3">
+  <div class="card-header border-bottom">
+    <h3 class="mb-0">Questions fréquemment posées</h3>
+  </div>
+
+  <div class="card-body">
+    @for (item of questions; track $index; let first = $first) {
+      <div [class]="{ 'mt-4': !first }">
+        <h6>{{ item.content }}</h6>
+        <!--         @for (ans of item.answer; track ans; let first = $first) {
+ -->
+        <p class="mb-0 mt-2">{{ item.answer }}</p>
+        <!--  } -->
+      </div>
+    }
+  </div>
+</div>

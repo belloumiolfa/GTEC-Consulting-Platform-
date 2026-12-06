@@ -1,0 +1,83 @@
+<section
+  class="pt-5 pb-0"
+  style="
+    background-image: url(assets/images/element/map.svg);
+    background-position: center left;
+    background-size: cover;
+  "
+>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-xl-6 text-center mx-auto">
+        <h6 class="text-primary">Contactez-nous</h6>
+        <h1 class="mb-4">Nous sommes là pour vous aider !</h1>
+      </div>
+    </div>
+
+    <div class="row g-4 g-md-5 mt-0 mt-lg-3">
+      <!-- CARTE PRINCIPALE (1ère adresse si dispo) -->
+      <div class="col-lg-4 mt-lg-0" *ngIf="addresses.length > 0">
+        <div class="card card-body bg-primary shadow py-5 text-center h-100">
+          <h5 class="text-white mb-3">Adresse principale</h5>
+          <ul class="list-inline mb-0">
+            <li class="list-item mb-3">
+              <span class="text-white">
+                <i class="fas fa-fw fa-map-marker-alt me-2 mt-1"></i>
+                {{ addresses[0] }}
+              </span>
+            </li>
+
+            <li class="list-item mb-3" *ngIf="phone">
+              <a href="tel:{{ phone }}" class="text-white">
+                <i class="fas fa-fw fa-phone-alt me-2"></i>{{ phone }}
+              </a>
+            </li>
+
+            <li class="list-item mb-0" *ngIf="email">
+              <a href="mailto:{{ email }}" class="text-white">
+                <i class="far fa-fw fa-envelope me-2"></i>{{ email }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AUTRES ADRESSES (2ème, 3ème, ...) -->
+      <div
+        class="col-lg-4 mt-lg-0"
+        *ngFor="let addr of addresses.slice(1); let i = index"
+      >
+        <div class="card card-body shadow py-5 text-center h-100 mt-3">
+          <h5 class="mb-3">Adresse {{ i + 2 }}</h5>
+          <ul class="list-inline mb-0">
+            <li class="list-item mb-3 h6 fw-light">
+              <span>
+                <i class="fas fa-fw fa-map-marker-alt me-2 mt-1"></i>
+                {{ addr }}
+              </span>
+            </li>
+
+            <li class="list-item mb-3 h6 fw-light" *ngIf="phone">
+              <a href="tel:{{ phone }}">
+                <i class="fas fa-fw fa-phone-alt me-2"></i>{{ phone }}
+              </a>
+            </li>
+
+            <li class="list-item mb-0 h6 fw-light" *ngIf="email">
+              <a href="mailto:{{ email }}">
+                <i class="far fa-fw fa-envelope me-2"></i>{{ email }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SI AUCUNE ADRESSE EN BDD -->
+      <div class="col-12" *ngIf="addresses.length === 0">
+        <p class="text-center text-muted">
+          Aucune adresse de contact n’est encore configurée.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

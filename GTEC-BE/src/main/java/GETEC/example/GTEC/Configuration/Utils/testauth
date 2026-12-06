@@ -1,0 +1,473 @@
+package GETEC.example.GTEC.Configuration.Utils;
+
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.jackson2.JacksonFactory;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.http.*;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import java.io.IOException;
+import java.util.*;
+
+@Component
+@RequiredArgsConstructor
+public class SocialAuthHelper {
+    @Value("${google.api.token-info-url}")
+    private String googleTokenInfoUrl;
+
+    @Value("${google.api.people-url}")
+    private  String googlePeopleApiUrl;
+
+    @Value("${facebook.api.user-info-url}")
+    private String facebookUserInfoUrl;
+
+    @Value("${facebook.api.user-info-fields}")
+    private String facebookUserInfoFields;
+    @Value("${security.oauth2.google.client-id}")
+    private String googleClientId;
+
+    private RestTemplate restTemplate = new RestTemplate();
+    private final MessageSource messageSource ;
+    private  String getMessage(String key, Object... args) {
+        return messageSource.getMessage(key, args, LocaleContextHolder.getLocale());
+    }
+
+   /* public Map<String, String> verifyGoogleToken(String token) {
+
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setBearerAuth(token);
+            HttpEntity<String> entity = new HttpEntity<>(headers);
+
+            // 1. Make request to Google UserInfo API for basic user details
+            ResponseEntity<Map> peopleApiResponse = restTemplate.exchange(
+                    googleTokenInfoUrl,
+                    HttpMethod.GET,
+                    entity,
+                    Map.class
+            );
+
+            if (peopleApiResponse.getStatusCode() == HttpStatus.OK) {
+                Map<String, Object> peopleData = peopleApiResponse.getBody();
+
+                if (peopleData == null || peopleData.get("email") == null) {
+                    throw new RuntimeException(getMessage("error.userinfo.unavailable"));
+                }
+
+                // 2. Now, request more detailed info (birthdate and gender) from Google People API
+                ResponseEntity<Map> peopleDetailsResponse = restTemplate.exchange(
+                        googlePeopleApiUrl,
+                        HttpMethod.GET,
+                        entity,
+                        Map.class
+                );
+
+                String birthDate = "";
+                String gender = "";
+
+                if (peopleDetailsResponse.getStatusCode() == HttpStatus.OK) {
+                    Map<String, Object> peopleDetailsData = peopleDetailsResponse.getBody();
+                    // Log the response to understand its structure
+
+                    // --- Get Birthdate ---
+                    List<Map<String, Object>> birthdays = (List<Map<String, Object>>) peopleDetailsData.get("birthdays");
+
+                    if (birthdays != null && !birthdays.isEmpty()) {
+                        Map<String, Object> dateMap = (Map<String, Object>) birthdays.get(0).get("date");
+                        if (dateMap != null) {
+                            // year might be optional
+                            int year = (int) dateMap.getOrDefault("year", 0);
+                            int month = (int) dateMap.get("month");
+                            int day = (int) dateMap.get("day");
+                            // Format: YYYY-MM-DD
+                            birthDate = String.format("%04d-%02d-%02d", year, month, day);
+                        }
+                    }
+
+                    // --- Get Gender ---
+                    List<Map<String, Object>> genders = (List<Map<String, Object>>) peopleDetailsData.get("genders");
+                    if (genders != null && !genders.isEmpty()) {
+                        gender = (String) genders.get(0).get("value");
+                    }
+                }
+
+                // Defensive handling for nulls
+                return Map.of(
+                        "id", Objects.toString(peopleData.get("sub"), ""),
+                        "email", Objects.toString(peopleData.get("email"), ""),
+                        "first_name", Objects.toString(peopleData.get("given_name"), ""),
+                        "last_name", Objects.toString(peopleData.get("family_name"), ""),
+                        "locale", Objects.toString(peopleData.get("locale"), ""),
+                        "picture", Objects.toString(peopleData.get("picture"), ""),
+                        "birthDate", birthDate,
+                        "gender", gender
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+
+    }
+*/
+
+    private final ObjectMapper mapper;
+    private final NetHttpTransport transport = new NetHttpTransport();
+    private final JacksonFactory json = JacksonFactory.getDefaultInstance();
+
+    public Map<String,String> verifyGoogleToken(String idTokenJwt) {
+        try {
+            GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(transport, json)
+                    // Accept both issuer forms
+                    .setIssuers(Arrays.asList("https://accounts.google.com", "accounts.google.com"))
+                    .setAudience(Collections.singletonList(googleTokenInfoUrl))
+                    // tolerate small clock skew (5 minutes)
+                    .setAcceptableTimeSkewSeconds(300)
+                    .build();
+
+            // This parses AND verifies; returns null if invalid
+            GoogleIdToken idToken = verifier.verify(idTokenJwt);
+            if (idToken == null) {
+                // Decode to log why (aud/iss/exp) — safe, no secrets here
+                String[] parts = idTokenJwt.split("\\.");
+                Map<String,Object> header  = decodeB64UrlJson(parts[0]);
+                Map<String,Object> payload = decodeB64UrlJson(parts[1]);
+                // log these (don’t print the full token)
+                System.err.printf("Google ID token invalid. aud=%s iss=%s exp=%s alg=%s%n",
+                        payload.get("aud"), payload.get("iss"), payload.get("exp"), header.get("alg"));
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Google ID token not valid for this client");
+            }
+
+            var p = idToken.getPayload();
+            return Map.of(
+                    "id", Objects.toString(p.getSubject(), ""),
+                    "email", Objects.toString(p.getEmail(), ""),
+                    "first_name", Objects.toString(p.get("given_name"), ""),
+                    "last_name", Objects.toString(p.get("family_name"), ""),
+                    "name", Objects.toString(p.get("name"), ""),
+                    "picture", Objects.toString(p.get("picture"), ""),
+                    "locale", Objects.toString(p.get("locale"), ""),
+                    "birthDate", "",
+                    "gender", ""
+            );
+        } catch (ResponseStatusException e) {
+            throw e;
+        } catch (Exception e) {
+            // Network issues fetching Google certs, bad JWT shape, etc.
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Google token verification failed", e);
+        }
+    }
+
+    private Map<String,Object> decodeB64UrlJson(String segment) throws IOException {
+        byte[] bytes = Base64.getUrlDecoder().decode(segment);
+        return mapper.readValue(bytes, new TypeReference<Map<String,Object>>(){});
+    }
+
+    /** Optional: download the picture (or just store the URL instead, which is simpler/cheaper). */
+    public byte[] fetchProfilePicture(String url) throws IOException, InterruptedException {
+        var client = HttpClient.newHttpClient();
+        var req = HttpRequest.newBuilder(URI.create(url)).GET().build();
+        var res = client.send(req, HttpResponse.BodyHandlers.ofByteArray());
+        if (res.statusCode() >= 200 && res.statusCode() < 300) {
+            return res.body();
+        }
+        throw new IOException("Failed to fetch image, status=" + res.statusCode());
+    }
+    public Map<String, String> verifyFacebookToken(String token) {
+        String url = facebookUserInfoUrl + "?fields=" + facebookUserInfoFields + "&access_token=" + token;
+
+        try {
+            Map<String, Object> response = restTemplate.getForObject(url, Map.class);
+            if (response != null && response.containsKey("email")) {
+                Map<String, Object> pictureData = (Map<String, Object>) ((Map<?, ?>) response.get("picture")).get("data");
+                return Map.of(
+                        "id", (String) response.get("id"),
+                        "email", (String) response.get("email"),
+                        "first_name", (String) response.get("first_name"),
+                        "last_name", (String) response.get("last_name"),
+                        "gender", (String) response.getOrDefault("gender", ""),
+                        "locale", (String) response.getOrDefault("locale", ""),
+                        "birthDate", (String) response.getOrDefault("birthday", ""),
+                        "link", (String) response.getOrDefault("link", ""),
+                        "picture", (String) pictureData.get("url")
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+  /*  public byte[] fetchProfilePicture(String urlStr) {
+        if (urlStr == null || urlStr.isEmpty()) return null;
+
+        try {
+            URL url = new URL(urlStr);
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+            try (InputStream in = url.openStream()) {
+                byte[] buffer = new byte[4096];
+                int n;
+                while ((n = in.read(buffer)) != -1) {
+                    output.write(buffer, 0, n);
+                }
+            }
+            return output.toByteArray();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+*/
+
+}
+
+
+
+    public byte[] fetchProfilePicture(String url) throws IOException, InterruptedException {
+        var client = HttpClient.newHttpClient();
+        var req = HttpRequest.newBuilder(URI.create(url)).GET().build();
+        var res = client.send(req, HttpResponse.BodyHandlers.ofByteArray());
+        if (res.statusCode() >= 200 && res.statusCode() < 300) {
+            return res.body();
+        }
+        throw new IOException("Failed to fetch image, status=" + res.statusCode());
+    }
+
+
+
+
+
+
+
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.0.0-SNAPSHOT</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>GETEC.example</groupId>
+	<artifactId>GTEC</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>GTEC</name>
+	<description>GTEC project for Spring Boot</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-rest</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-oauth2-client</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web-services</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.thymeleaf.extras</groupId>
+			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>1.18.30</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.11.5</version>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.11.5</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.11.5</version>
+			<scope>runtime</scope>
+		</dependency>
+
+
+		<dependency>
+			<groupId>jakarta.validation</groupId>
+			<artifactId>jakarta.validation-api</artifactId>
+			<version>3.1.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>8.4.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.google.api-client</groupId>
+			<artifactId>google-api-client</artifactId>
+			<version>2.6.0</version>
+		</dependency>
+		<dependency>
+			<groupId>com.google.http-client</groupId>
+			<artifactId>google-http-client-jackson2</artifactId>
+			<version>1.44.2</version>
+		</dependency>
+
+
+
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>1.18.30</version>
+
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<repositories>
+		<repository>
+			<id>spring-milestones</id>
+			<name>Spring Milestones</name>
+			<url>https://repo.spring.io/milestone</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
+		<repository>
+			<id>spring-snapshots</id>
+			<name>Spring Snapshots</name>
+			<url>https://repo.spring.io/snapshot</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</repository>
+	</repositories>
+	<pluginRepositories>
+		<pluginRepository>
+			<id>spring-milestones</id>
+			<name>Spring Milestones</name>
+			<url>https://repo.spring.io/milestone</url>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</pluginRepository>
+		<pluginRepository>
+			<id>spring-snapshots</id>
+			<name>Spring Snapshots</name>
+			<url>https://repo.spring.io/snapshot</url>
+			<releases>
+				<enabled>false</enabled>
+			</releases>
+		</pluginRepository>
+	</pluginRepositories>
+
+</project>

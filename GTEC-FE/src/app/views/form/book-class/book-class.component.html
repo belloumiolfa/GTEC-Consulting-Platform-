@@ -1,0 +1,160 @@
+<app-menu
+  navClassName="container"
+  menuClassName="mx-auto"
+  [showsignin]="showsignin"
+  [showCart]="true"
+  [showLanguage]="true"
+  [showThemeSwitcher]="true"
+/>
+
+<main>
+  <!-- =======================
+  Partie principale DÉBUT -->
+  <section class="position-relative pt-4 pt-sm-5">
+    <div class="container position-relative z-index-9">
+      <div class="row g-4 g-sm-5 justify-content-between">
+        <div class="col-lg-6 col-xl-5">
+          <h3>
+            Vivez une expérience exceptionnelle en cours en ligne avec nos
+            formateurs de qualité
+          </h3>
+
+          <div class="row mt-4">
+            <div class="col-12 mb-5">
+              <div class="d-flex align-items-center">
+                <div>
+                  <div class="icon-xl bg-body shadow rounded-circle">
+                    <img
+                      src="assets/images/element/child.svg"
+                      class="h-40px"
+                      alt=""
+                    />
+                  </div>
+                </div>
+
+                <div class="ms-3">
+                  <h5 class="mb-0">Nous prenons soin des étudiants</h5>
+                  <p class="text-truncate-2 mb-0">
+                    Un accompagnement personnalisé pour garantir la réussite de
+                    chaque étudiant.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 mb-5">
+              <div class="d-flex align-items-center">
+                <div>
+                  <div class="icon-xl bg-body shadow rounded-circle">
+                    <img
+                      src="assets/images/element/help.svg"
+                      class="h-40px"
+                      alt=""
+                    />
+                  </div>
+                </div>
+
+                <div class="ms-3">
+                  <h5 class="mb-0">Aider les étudiants en difficulté</h5>
+                  <p class="text-truncate-2 mb-0">
+                    Un soutien adapté pour surmonter les obstacles et progresser
+                    efficacement.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-sm-flex justify-content-sm-between align-items-center">
+            <div>
+              <p class="mb-1">Nos étudiants actifs au quotidien</p>
+
+              <ul class="avatar-group mb-3 mb-sm-0">
+                <li class="avatar avatar-sm">
+                  <img
+                    class="avatar-img rounded-circle"
+                    src="assets/images/avatar/01.jpg"
+                    alt="avatar"
+                  />
+                </li>
+                <li class="avatar avatar-sm">
+                  <img
+                    class="avatar-img rounded-circle"
+                    src="assets/images/avatar/02.jpg"
+                    alt="avatar"
+                  />
+                </li>
+                <li class="avatar avatar-sm">
+                  <img
+                    class="avatar-img rounded-circle"
+                    src="assets/images/avatar/03.jpg"
+                    alt="avatar"
+                  />
+                </li>
+                <li class="avatar avatar-sm">
+                  <img
+                    class="avatar-img rounded-circle"
+                    src="assets/images/avatar/04.jpg"
+                    alt="avatar"
+                  />
+                </li>
+                <li class="avatar avatar-sm">
+                  <img
+                    class="avatar-img rounded-circle"
+                    src="assets/images/avatar/05.jpg"
+                    alt="avatar"
+                  />
+                </li>
+                <li class="avatar avatar-sm">
+                  <div class="avatar-img rounded-circle bg-primary">
+                    <span
+                      class="text-white position-absolute top-50 start-50 translate-middle small"
+                      >1K+</span
+                    >
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ms-2">
+              <p class="mb-1">Basé sur 3265 avis</p>
+
+              <ul class="list-inline mb-1">
+                <li class="list-inline-item mb-0 h5">4,5/5,0</li>
+                <ng-template #t let-fill="fill">
+                  <i class="far fa-star text-warning me-1">
+                    @if (fill > 0) {
+                      <i
+                        class="fas fa-star text-warning filled"
+                        [style.width.%]="fill"
+                      ></i>
+                    }
+                  </i>
+                </ng-template>
+
+                <ngb-rating
+                  [rate]="4.5"
+                  [starTemplate]="t"
+                  [readonly]="true"
+                  [max]="5"
+                />
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 position-relative">
+          <div class="bg-primary bg-opacity-10 rounded-3 p-4 p-sm-5">
+            <h2 class="mb-3">Demandez un cours en ligne</h2>
+
+            <book-online-form />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- =======================
+  Partie principale FIN -->
+</main>
+
+<app-footer className="bg-light" />

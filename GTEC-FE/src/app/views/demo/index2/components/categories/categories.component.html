@@ -1,0 +1,63 @@
+<section>
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-lg-8 text-center mx-auto">
+        <h2 class="fs-1">Nos catégories</h2>
+        <p class="mb-0">
+          Découvrez nos catégories en informatique pour développer vos
+          compétences et booster votre carrière et votre salaire
+        </p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="tiny-slider arrow-round arrow-blur arrow-hover rounded-3">
+          <ng-tiny-slider
+            class="tiny-slider-inner"
+            [config]="categorySliderConfig"
+            *ngIf="categories?.length"
+          >
+            @for (categ of categories; track categ.key) {
+              <div
+                class="col-md-6 col-lg-4 cursor-pointer"
+                [routerLink]="['/course/all', categ.key]"
+              >
+                <div class="card bg-transparent d-flex align-items-center">
+                  <div
+                    class="overflow-hidden rounded-3"
+                    style="width: 150px; height: 150px"
+                  >
+                    <img
+                      src="{{ categ.image }}"
+                      alt="Card image"
+                      class="card-img"
+                    />
+                  </div>
+                  <div class="card-body px-3 text-center">
+                    <h5 class="card-title">
+                      <a
+                        href="javascript:void(0);"
+                        class="text-black fw-semibold mb-1 h5 stretched-link text-decoration-none"
+                      >
+                        {{ isFrench ? categ.label.fr : categ.label.en }}
+                      </a>
+                    </h5>
+                    <h6 class="text-primary">
+                      {{
+                        countCoursesByCategory$(
+                          isFrench ? categ.label.fr : categ.label.en
+                        ) | async
+                      }}
+                      Courses
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            }
+          </ng-tiny-slider>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

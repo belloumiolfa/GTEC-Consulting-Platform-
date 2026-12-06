@@ -1,0 +1,123 @@
+<div class="table-responsive border-0">
+  <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+    <thead>
+      <tr>
+        <th scope="col" class="border-0 rounded-start">Nom du candidat</th>
+        <th scope="col" class="border-0">Date d'inscription</th>
+        <th scope="col" class="border-0">Email</th>
+        <th scope="col" class="border-0" *ngIf="!courseId">Cours</th>
+        <th scope="col" class="border-0">Status</th>
+        <!--         <th scope="col" class="border-0">Payment</th>
+ -->
+        <th scope="col" class="border-0 rounded-end">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of enrollements; track $index) {
+        <tr>
+          <td>
+            <div class="d-flex align-items-center position-relative">
+              <div class="avatar avatar-md">
+                <img
+                  [src]="
+                    item.photo
+                      ? this.basicUrl + item.photo
+                      : 'assets/images/avatar/13.png'
+                  "
+                  class="avatar-img rounded-circle"
+                  alt=""
+                />
+              </div>
+              <div class="mb-0 ms-3">
+                <h6 class="mb-0">
+                  <a href="javascript:void(0);" class="stretched-link">
+                    {{ item?.firstName }} {{ item?.lastName }}
+                  </a>
+                </h6>
+                <span class="text-body small"
+                  ><i class="fas fa-fw fa-map-marker-alt me-1 mt-1"></i
+                  >{{ item?.location }}</span
+                >
+              </div>
+            </div>
+          </td>
+
+          <td>{{ item.joinedAt | date: 'dd/MM/yyyy' }}</td>
+
+          <td>{{ item?.email }}</td>
+          <td *ngIf="!courseId">
+            <h6 class="table-responsive-title mb-0 ms-2">
+              <a
+                [routerLink]="['/admin/course/detail', item.courseId]"
+                class="stretched-link"
+              >
+                {{ item.courseTitle }}
+              </a>
+            </h6>
+          </td>
+
+          <td>
+            <!--   <a
+              href="javascript:void(0);"
+              class="btn btn-success-soft me-1 mb-1 mb-lg-0 rounded-5"
+              (click)="toggeleStatus(item, 'ENROLLED')"
+              >Accepter
+            </a>
+            <a
+              href="javascript:void(0);"
+              class="btn btn-secondary-soft me-1 mb-1 mb-lg-0 ms-1 rounded-5"
+              (click)="toggeleStatus(item, 'UNENROLLED')"
+              >Rejeter
+            </a> -->
+            <a
+              href="javascript:void(0);"
+              class="btn me-1 mb-1 mb-md-0 disabled rounded-5"
+              [ngClass]="{
+                'btn-success': item?.enrollmentStatus == 'ENROLLED',
+                'btn-secondary': item?.enrollmentStatus == 'UNENROLLED',
+              }"
+              >{{ item?.enrollmentStatus }}</a
+            >
+
+            @if (item?.enrollmentStatus == 'ENROLLED') {
+              <a
+                href="javascript:void(0);"
+                class="btn btn-secondary-soft me-1 mb-1 mb-lg-0 ms-1 rounded-5"
+                (click)="toggeleStatus(item, 'UNENROLLED')"
+                >Rejeter
+              </a>
+            } @else if (item?.enrollmentStatus == 'UNENROLLED') {
+              <a
+                href="javascript:void(0);"
+                class="btn btn-success-soft me-1 mb-1 mb-lg-0 rounded-5"
+                (click)="toggeleStatus(item, 'ENROLLED')"
+                >Accepter
+              </a>
+            }
+          </td>
+          <!--           <td>{{ currency }} {{ item?.amountPaid | number }}</td>
+ -->
+          <td>
+            <a
+              class="btn btn-info-soft btn-round mb-0 ms-1"
+              placement="top"
+              ngbTooltip="Delete"
+              (click)="openModal(item?.studentId!)"
+            >
+              <i class="bi bi-eye"></i>
+            </a>
+            <button
+              class="btn btn-danger-soft btn-round mb-0 ms-1"
+              placement="top"
+              ngbTooltip="Delete"
+              (click)="onDelete(item.studentId)"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

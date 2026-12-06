@@ -1,0 +1,116 @@
+<div
+  id="step-4"
+  role="tabpanel"
+  class="content fade"
+  aria-labelledby="steppertrigger4"
+>
+  <h4>Informations supplémentaires</h4>
+  <hr />
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="bg-light border rounded p-2 p-sm-4">
+        <div
+          class="d-sm-flex justify-content-sm-between align-items-center mb-3"
+        >
+          <h5 class="mb-2 mb-sm-0">Télécharger FAQ</h5>
+          <app-add-question [isEditMode]="false" [courseId]="courseId" />
+        </div>
+        <app-questions [courseId]="courseId" />
+      </div>
+    </div>
+    <form [formGroup]="courseInfoForm" (ngSubmit)="onSave()">
+      <div class="col-12">
+        <div class="bg-light border rounded p-4">
+          <h5 class="mb-0">Mots-clés</h5>
+
+          <div class="mt-3">
+            <input
+              selectFormInput
+              [options]="{ removeItems: true, removeItemButton: true }"
+              [onChange]="onKeywordsChange"
+              class="form-control js-choice mb-0"
+              data-placeholder="true"
+              data-placeholder-Val="Entrez les mot clés"
+              data-max-item-count="14"
+              data-remove-item-button="true"
+              formControlName="keywords"
+              [ngClass]="{
+                'is-invalid':
+                  (submitted && form['keywords'].errors) ||
+                  (error$ | async)?.['keywords'],
+              }"
+            />
+            <span class="small"
+              >Maximum 14 mots-clés. Tous en minuscules, séparés par des
+              virgules. Exemple : javascript, react, marketing</span
+            >
+            <div
+              *ngIf="(error$ | async)?.['keywords']"
+              class="invalid-feedback d-block"
+            >
+              {{ (error$ | async)?.['keywords'] }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="bg-light border rounded p-4">
+          <h5 class="mb-0">Message au relecteur</h5>
+          <div class="mt-3">
+            <textarea
+              class="form-control"
+              rows="4"
+              placeholder="Laisser un message pour les relecteur"
+              spellcheck="false"
+              formControlName="msgToReview"
+              [ngClass]="{
+                'is-invalid':
+                  (submitted && form['msgToReview'].errors) ||
+                  (error$ | async)?.['msgToReview'],
+              }"
+            >
+            </textarea>
+            <div
+              *ngIf="(error$ | async)?.['msgToReview']"
+              class="invalid-feedback d-block"
+            >
+              {{ (error$ | async)?.['msgToReview'] }}
+            </div>
+            <div class="form-check mb-0 mt-2">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="exampleCheck1"
+              />
+              <label class="form-check-label" for="exampleCheck1">
+                Tous les images, sons ou autres contenus utilisés dans la
+                preview ou dans le cours principal sont correctement licenciés.
+                Hormis ces éléments, ce travail est entièrement le mien et j’ai
+                tous les droits pour le vendre ici.
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-md-flex justify-content-between align-items-start mt-4">
+        <button class="btn btn-secondary prev-btn mb-2 mb-md-0">
+          Previous
+        </button>
+        <button class="btn btn-light me-auto ms-md-2 mb-2 mb-md-0">
+          Aperçu précédent
+        </button>
+        <div class="text-md-end">
+          <button type="submit" class="btn btn-success mb-2 mb-sm-0">
+            Soumission
+          </button>
+          <p class="mb-0 small mt-1">
+            Une fois que vous cliquez sur « Soumettre un cours », votre cours
+            sera téléchargé et marqué comme en attente de validation.
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

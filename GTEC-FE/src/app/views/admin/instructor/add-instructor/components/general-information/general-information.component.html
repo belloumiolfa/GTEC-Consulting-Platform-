@@ -1,0 +1,184 @@
+<div class="card bg-transparent border rounded-3">
+  <div class="card-header bg-transparent border-bottom">
+    <h5 class="card-header-title mb-0">Informations Générales</h5>
+  </div>
+
+  <div class="card-body row" [formGroup]="formGroup">
+    <div class="col-12 mb-3">
+      <label class="form-label">Nom complet</label>
+      <div class="input-group">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Prénom"
+          formControlName="firstName"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['firstName'].errors) ||
+              (error$ | async)?.['firstName'],
+          }"
+        />
+        <div
+          *ngIf="(error$ | async)?.['firstName']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['firstName'] }}
+        </div>
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Nom"
+          formControlName="lastName"
+          [ngClass]="{
+            'is-invalid':
+              (submitted && form['lastName'].errors) ||
+              (error$ | async)?.['lastName'],
+          }"
+        />
+        <div
+          *ngIf="(error$ | async)?.['lastName']"
+          class="invalid-feedback d-block"
+        >
+          {{ (error$ | async)?.['lastName'] }}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 mb-3">
+      <label class="form-label">Profession</label>
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Entrer la profession"
+        formControlName="profession"
+        [ngClass]="{
+          'is-invalid':
+            (submitted && form['profession'].errors) ||
+            (error$ | async)?.['profession'],
+        }"
+      />
+      <div
+        *ngIf="(error$ | async)?.['profession']"
+        class="invalid-feedback d-block"
+      >
+        {{ (error$ | async)?.['profession'] }}
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 mb-3">
+      <label class="form-label">Email</label>
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Entrer l'email"
+        formControlName="email"
+        [ngClass]="{
+          'is-invalid':
+            (submitted && form['email'].errors) || (error$ | async)?.['email'],
+        }"
+      />
+      <div *ngIf="(error$ | async)?.['email']" class="invalid-feedback d-block">
+        {{ (error$ | async)?.['email'] }}
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 mb-3">
+      <label class="form-label">Téléphone</label>
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Entrer numéro du téléphone"
+        formControlName="phone"
+        [ngClass]="{
+          'is-invalid':
+            (submitted && form['phone'].errors) || (error$ | async)?.['phone'],
+        }"
+      />
+      <div *ngIf="(error$ | async)?.['phone']" class="invalid-feedback d-block">
+        {{ (error$ | async)?.['phone'] }}
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 mb-3">
+      <label for="instructor-gender" class="form-label">Genre</label>
+      <select
+        id="instructor-gender"
+        selectFormInput
+        formControlName="gender"
+        class="form-select js-choice border-1 z-index-9 bg-transparent"
+        aria-label="Sélectionner le genre"
+        data-search-enabled="true"
+        data-remove-item-button="true"
+      >
+        <option value="">Sélectionnez le genre</option>
+        <option value="F">Femme</option>
+        <option value="M">Homme</option>
+      </select>
+      <div
+        *ngIf="(error$ | async)?.['gender']"
+        class="invalid-feedback d-block"
+      >
+        {{ (error$ | async)?.['gender'] }}
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 mb-3">
+      <label class="form-label">Adresse</label>
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Entrer l'adresse"
+        formControlName="address"
+        [ngClass]="{
+          'is-invalid':
+            (submitted && form['address'].errors) ||
+            (error$ | async)?.['address'],
+        }"
+      />
+      <div
+        *ngIf="(error$ | async)?.['address']"
+        class="invalid-feedback d-block"
+      >
+        {{ (error$ | async)?.['address'] }}
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4 mb-3">
+      <label class="form-label">Ajouter une formation</label>
+      <select
+        selectFormInput
+        class="form-select js-choice border-0 z-index-9 bg-transparent"
+        aria-label=".form-select-sm"
+        formControlName="course"
+      >
+        <option value="">Sélectionner une formation</option>
+        <option *ngFor="let course of courseList" [value]="course.id">
+          {{ course.title }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-12 mb-3">
+      <label class="form-label">Biographie</label>
+      <textarea
+        class="form-control"
+        rows="3"
+        placeholder="Saisissez votre biographie"
+        formControlName="resume"
+        [ngClass]="{
+          'is-invalid':
+            (submitted && form['resume'].errors) ||
+            (error$ | async)?.['resume'],
+        }"
+      >
+      </textarea>
+      <div
+        *ngIf="(error$ | async)?.['resume']"
+        class="invalid-feedback d-block"
+      >
+        {{ (error$ | async)?.['resume'] }}
+      </div>
+    </div>
+  </div>
+</div>

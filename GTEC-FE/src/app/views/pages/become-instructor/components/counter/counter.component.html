@@ -1,0 +1,86 @@
+<section class="py-0 py-lg-5">
+  <div class="container">
+    <div
+      class="bg-primary rounded-4 p-4 p-sm-5 rounded position-relative overflow-hidden"
+    >
+      <div
+        class="row g-4 position-relative align-items-center justify-content-center"
+      >
+        <div class="col-sm-6 col-lg-3 text-center">
+          <div class="d-flex justify-content-center">
+            <h4
+              class="purecounter display-6 text-black fw-bold mb-0"
+              [countUp]="this.dashboard.totalStudent"
+              [options]="{
+                enableScrollSpy: true,
+                scrollSpyDelay: 200,
+                scrollSpyOnce: true,
+              }"
+            >
+              0
+            </h4>
+            <!--             <span class="display-6 text-black mb-0">K</span>
+ -->
+          </div>
+          <h6 class="mb-0 fw-bold">Total d’étudiants</h6>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 text-center">
+          <div class="d-flex justify-content-center">
+            <h4
+              class="purecounter display-6 text-black fw-bold mb-0"
+              [countUp]="this.dashboard.totalInstructor"
+              [options]="{
+                enableScrollSpy: true,
+                scrollSpyDelay: 200,
+                scrollSpyOnce: true,
+              }"
+            >
+              0
+            </h4>
+            <!--             <span class="display-6 text-black mb-0">K</span>
+ -->
+          </div>
+          <h6 class="mb-0 fw-bold">Total de formateurs</h6>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 text-center">
+          <div class="d-flex justify-content-center">
+            <h4
+              class="purecounter display-6 text-black fw-bold mb-0"
+              [countUp]="this.dashboard.totalCourse"
+              [options]="{
+                enableScrollSpy: true,
+                scrollSpyDelay: 200,
+                scrollSpyOnce: true,
+              }"
+            >
+              0
+            </h4>
+            <!--             <span class="display-6 text-black mb-0">K</span>
+ -->
+          </div>
+          <h6 class="mb-0 fw-bold">Total de cours</h6>
+        </div>
+
+        <!--  <div class="col-sm-6 col-lg-3 text-center">
+          <div class="d-flex justify-content-center">
+            <h4
+              class="purecounter display-6 text-black fw-bold mb-0"
+              [countUp]="20"
+              [options]="{
+                enableScrollSpy: true,
+                scrollSpyDelay: 200,
+                scrollSpyOnce: true,
+              }"
+            >
+              0
+            </h4>
+            <span class="display-6 text-black mb-0">+</span>
+          </div>
+          <h6 class="mb-0 fw-bold">Langues</h6>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</section>

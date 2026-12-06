@@ -1,0 +1,59 @@
+<app-menu
+  navClassName="container"
+  menuClassName="mx-auto"
+  [showsignin]="false"
+  [showCart]="true"
+  [showLanguage]="true"
+  [showThemeSwitcher]="true"
+/>
+
+<main>
+  <section class="overflow-hidden pt-0 pt-sm-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 text-center mx-auto">
+          <figure class="ms-n4">
+            <!-- Failed SVG -->
+            <svg width="334.7px" height="224px">
+              <circle class="fill-danger" cx="175.3" cy="116.6" r="69.5" />
+              <path
+                class="fill-white"
+                d="M151.2,92.5c-1.2-1.2-3.1-1.2-4.3,0l-7.4,7.4c-1.2,1.2-1.2,3.1,0,4.3
+                l11.8,11.8-11.8,11.8c-1.2,1.2-1.2,3.1,0,4.3l7.4,7.4c1.2,1.2,3.1,1.2,4.3,0
+                l11.8-11.8,11.8,11.8c1.2,1.2,3.1,1.2,4.3,0l7.4-7.4c1.2-1.2,1.2-3.1,0-4.3
+                l-11.8-11.8,11.8-11.8c1.2-1.2,1.2-3.1,0-4.3l-7.4-7.4c-1.2-1.2-3.1-1.2-4.3,0
+                l-11.8,11.8L151.2,92.5z"
+              />
+            </svg>
+          </figure>
+
+          <h3>Échec du paiement</h3>
+
+          <p>
+            Malheureusement, votre paiement n’a pas pu être traité.
+            <br />
+            Aucun montant n’a été débité de votre compte. Veuillez vérifier vos
+            informations de paiement ou essayer à nouveau.
+          </p>
+
+          <div class="d-flex justify-content-center gap-3 mb-5">
+            <a [routerLink]="'/shop/checkout'" class="btn btn-danger-soft">
+              Réessayer le paiement
+            </a>
+
+            <a [routerLink]="'/contact-us'" class="btn btn-outline-secondary">
+              Contacter le support
+            </a>
+          </div>
+
+          <p class="small text-muted">
+            Si le problème persiste, veuillez contacter votre banque ou notre
+            service client.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer className="bg-light" />

@@ -1,0 +1,200 @@
+<div class="col-12">
+  <div
+    ngbAccordion
+    [closeOthers]="true"
+    class="accordion accordion-circle"
+    id="accordioncircle"
+  >
+    <div ngbAccordionItem [collapsed]="false" class="accordion-item mb-3">
+      <h6 ngbAccordionHeader class="accordion-header" id="heading-1">
+        <button
+          ngbAccordionButton
+          class="accordion-button rounded collapsed"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapse-1"
+          aria-expanded="true"
+          aria-controls="collapse-1"
+        >
+          Carte de crédit ou de débit
+        </button>
+      </h6>
+      <div
+        id="collapse-1"
+        ngbAccordionCollapse
+        class="accordion-collapse collapse show"
+        aria-labelledby="heading-1"
+        data-bs-parent="#accordioncircle"
+      >
+        <div ngbAccordionBody class="accordion-body">
+          <form class="row g-3">
+            <div class="col-12">
+              <label class="form-label"
+                >Numéro de carte <span class="text-danger">*</span></label
+              >
+              <div class="position-relative">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="xxxx xxxx xxxx xxxx"
+                  formControlName="cartNum"
+                  [ngClass]="{
+                    'is-invalid':
+                      (submitted && f['cartNum'].errors) ||
+                      (error$ | async)?.['cartNum'],
+                  }"
+                />
+                <img
+                  src="assets/images/client/visa.svg"
+                  class="w-40px position-absolute top-50 end-0 translate-middle-y me-2 d-none d-sm-block"
+                  alt=""
+                />
+                <div
+                  *ngIf="(error$ | async)?.['cartNum']"
+                  class="invalid-feedback d-block"
+                >
+                  {{ (error$ | async)?.['cartNum'] }}
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label"
+                >Date d’expiration <span class="text-danger">*</span></label
+              >
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  maxlength="2"
+                  placeholder="Mois"
+                  formControlName="month"
+                  [ngClass]="{
+                    'is-invalid':
+                      (submitted && f['month'].errors) ||
+                      (error$ | async)?.['month'],
+                  }"
+                />
+                <input
+                  type="text"
+                  class="form-control"
+                  maxlength="4"
+                  placeholder="Année"
+                  formControlName="year"
+                  [ngClass]="{
+                    'is-invalid':
+                      (submitted && f['year'].errors) ||
+                      (error$ | async)?.['year'],
+                  }"
+                />
+              </div>
+              <div
+                *ngIf="(error$ | async)?.['cartNum']"
+                class="invalid-feedback d-block"
+              >
+                {{ (error$ | async)?.['cartNum'] }}
+              </div>
+            </div>
+            <!--Cvv code  -->
+            <div class="col-md-6">
+              <label class="form-label"
+                >CVV / CVC <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                maxlength="3"
+                placeholder="xxx"
+                formControlName="code"
+                [ngClass]="{
+                  'is-invalid':
+                    (submitted && f['code'].errors) ||
+                    (error$ | async)?.['code'],
+                }"
+              />
+              <div
+                *ngIf="(error$ | async)?.['code']"
+                class="invalid-feedback d-block"
+              >
+                {{ (error$ | async)?.['code'] }}
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label"
+                >Nom sur la carte <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                aria-label="Nom du titulaire de la carte"
+                placeholder="Nom du titulaire de la carte"
+                formControlName="name"
+                [ngClass]="{
+                  'is-invalid':
+                    (submitted && f['name'].errors) ||
+                    (error$ | async)?.['name'],
+                }"
+              />
+              <div
+                *ngIf="(error$ | async)?.['code']"
+                class="invalid-feedback d-block"
+              >
+                {{ (error$ | async)?.['code'] }}
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div ngbAccordionItem class="accordion-item mb-3">
+      <h6 ngbAccordionHeader class="accordion-header" id="heading-2">
+        <button
+          ngbAccordionButton
+          class="accordion-button collapsed rounded"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapse-2"
+          aria-expanded="false"
+          aria-controls="collapse-2"
+        >
+          Payer via banque en ligne
+        </button>
+      </h6>
+      <div
+        ngbAccordionCollapse
+        id="collapse-2"
+        class="accordion-collapse collapse"
+        aria-labelledby="heading-2"
+        data-bs-parent="#accordioncircle"
+      >
+        <div ngbAccordionBody class="accordion-body">
+          <form class="row text-start g-3">
+            <p class="mb-1">
+              Pour finaliser votre transaction, nous vous redirigerons vers les
+              serveurs sécurisés d’Eduport.
+            </p>
+            <p class="my-0">
+              Sélectionnez votre banque dans la liste déroulante puis cliquez
+              sur « Continuer » pour poursuivre votre paiement.
+            </p>
+
+            <div class="col-md-6">
+              <select
+                selectFormInput
+                class="form-select form-select-sm js-choice border-0"
+                aria-label=".form-select-sm"
+              >
+                <option value="">Veuillez en choisir une</option>
+                <option>Bank of America</option>
+                <option>Bank of India</option>
+                <option>Bank of London</option>
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="card bg-transparent border rounded-3 mb-5">
+  <div id="stepper" class="bs-stepper stepper-outline" appStepper>
+    <div class="card-header bg-light border-bottom px-lg-5">
+      <div class="bs-stepper-header" role="tablist">
+        <div class="step" data-target="#step-1">
+          <div class="d-grid text-center align-items-center">
+            <button
+              type="button"
+              class="btn btn-link step-trigger mb-0"
+              role="tab"
+              id="steppertrigger1"
+              aria-controls="step-1"
+            >
+              <span class="bs-stepper-circle">1</span>
+            </button>
+            <h6 class="bs-stepper-label d-none d-md-block">Détails du cours</h6>
+          </div>
+        </div>
+        <div class="line"></div>
+
+        <div class="step" data-target="#step-2">
+          <div class="d-grid text-center align-items-center">
+            <button
+              type="button"
+              class="btn btn-link step-trigger mb-0"
+              role="tab"
+              id="steppertrigger2"
+              aria-controls="step-2"
+            >
+              <span class="bs-stepper-circle">2</span>
+            </button>
+            <h6 class="bs-stepper-label d-none d-md-block">Média du cours</h6>
+          </div>
+        </div>
+        <div class="line"></div>
+
+        <div class="step" data-target="#step-3">
+          <div class="d-grid text-center align-items-center">
+            <button
+              type="button"
+              class="btn btn-link step-trigger mb-0"
+              role="tab"
+              id="steppertrigger3"
+              aria-controls="step-3"
+            >
+              <span class="bs-stepper-circle">3</span>
+            </button>
+            <h6 class="bs-stepper-label d-none d-md-block">Programme</h6>
+          </div>
+        </div>
+        <div class="line"></div>
+
+        <div class="step" data-target="#step-4">
+          <div class="d-grid text-center align-items-center">
+            <button
+              type="button"
+              class="btn btn-link step-trigger mb-0"
+              role="tab"
+              id="steppertrigger4"
+              aria-controls="step-4"
+            >
+              <span class="bs-stepper-circle">4</span>
+            </button>
+            <h6 class="bs-stepper-label d-none d-md-block">
+              Informations supplémentaires
+            </h6>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="bs-stepper-content">
+        <course-detail [courseId]="courseId" />
+        <course-media [courseId]="courseId" />
+        <course-curriculum [courseId]="courseId" />
+        <course-additional-info [courseId]="courseId" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.5.0, SVG Export Plug-In . SVG Version: 9.03 Build 54727)  -->
+<svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#231F20;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+<g>
+	<path class="st0" d="M49.5,54.1H6.3c-1.8,0-3.2-1.4-3.2-3.2V7.7c0-1.8,1.4-3.2,3.2-3.2h46.1c1.8,0,3.2,1.4,3.2,3.2v40.7"/>
+	<circle class="st0" cx="35.6" cy="34.2" r="14.5"/>
+	<path class="st0" d="M48.4,41.1l11.3,11.3c1.6,1.6,1.6,4.3,0,6l0,0c-1.6,1.6-4.3,1.6-6,0L42.4,47"/>
+	<path class="st0" d="M35.6,41L35.6,41c-2.2,0-4-1.8-4-4v-6.2h7.9v6.2C39.5,39.2,37.8,41,35.6,41z"/>
+	<path class="st0" d="M39.5,30.9h-7.9v-1c0-2.2,1.8-4,4-4h0c2.2,0,4,1.8,4,4V30.9z"/>
+	<line class="st0" x1="35.6" y1="30.9" x2="35.6" y2="41"/>
+	<polyline class="st0" points="43,26.8 43,32.1 39.5,32.1 	"/>
+	<polyline class="st0" points="39.5,36.7 43,36.7 43,42 	"/>
+	<polyline class="st0" points="28.1,42 28.1,36.7 31.6,36.7 	"/>
+	<polyline class="st0" points="28.1,26.8 28.1,32.1 31.6,32.1 	"/>
+	<line class="st0" x1="3.1" y1="14.5" x2="55.6" y2="14.5"/>
+	<line class="st0" x1="44.8" y1="9.3" x2="48.7" y2="9.3"/>
+	<line class="st0" x1="36.8" y1="9.3" x2="40.7" y2="9.3"/>
+</g>
+</svg>

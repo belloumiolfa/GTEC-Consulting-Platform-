@@ -1,0 +1,23 @@
+<div class="row">
+  <div class="col-12 mb-3">
+    <h1 class="h3 mb-2 mb-sm-0">Détail du formateur</h1>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-xxl-7">
+    <instructor-detail-personal-info />
+  </div>
+
+  <div class="col-xxl-5">
+    <instructor-detail-student-charts />
+  </div>
+
+  <div class="col-12">
+    <instructor-detail-courses-list [instructorId]="instructorId" />
+  </div>
+  <!-- 
+  <div class="col-12">
+    <instructor-detail-all-reviews />
+  </div> -->
+</div>

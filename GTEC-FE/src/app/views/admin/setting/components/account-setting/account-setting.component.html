@@ -1,0 +1,132 @@
+<div class="bg-light rounded-3 p-4 mb-3">
+  <div class="d-md-flex justify-content-between align-items-center">
+    <div>
+      <h6 class="h5">Changer le mot de passe</h6>
+      <p class="mb-1 mb-md-0">
+        Définissez un mot de passe unique pour protéger votre compte.
+      </p>
+    </div>
+
+    <div>
+      <a
+        class="btn btn-primary mb-1 rounded-5"
+        (click)="openModal(changePassword)"
+        >Changer le mot de passe</a
+      >
+    </div>
+  </div>
+</div>
+
+<!-- =============================== -->
+<!--       SLIDER IMAGES SETTINGS    -->
+<!-- =============================== -->
+<div class="bg-light rounded-3 p-4 mb-3">
+  <div class="d-md-flex justify-content-between align-items-start">
+    <div class="me-3">
+      <h6 class="h5">Changer les photos d'accueil</h6>
+      <p class="mb-2">
+        Ces images seront utilisées comme fond pour le slider de la page
+        d'accueil.
+      </p>
+
+      <!-- Existing images preview -->
+      @if (images?.length) {
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          @for (img of images; track img) {
+            <div class="position-relative d-inline-block">
+              <img
+                [src]="img"
+                class="rounded border"
+                style="height: 80px; width: 140px; object-fit: cover"
+                alt="Image d'accueil"
+              />
+
+              <!-- Delete button positioned top-right -->
+              <button
+                type="button"
+                class="btn btn-sm btn-danger-soft btn-round position-absolute"
+                style="top: -12px; right: -12px"
+                (click)="onDeleteImage(img)"
+              >
+                <i class="fas fa-fw fa-times"></i>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="text-muted mb-3">Aucune image n'a encore été configurée.</p>
+      }
+
+      <!-- Upload block -->
+      <div
+        class="text-center justify-content-center align-items-center p-4 p-sm-5 border border-2 border-dashed position-relative rounded-3"
+      >
+        <img
+          src="assets/images/element/gallery.svg"
+          class="h-50px mb-2"
+          alt="Placeholder"
+        />
+
+        <div>
+          <h6 class="my-2">
+            Téléversez les images ici, ou
+            <label for="image" class="text-primary" style="cursor: pointer">
+              choisir un fichier
+            </label>
+          </h6>
+
+          <input
+            class="form-control d-none"
+            type="file"
+            name="my-image"
+            id="image"
+            accept="image/jpeg, image/jpg, image/png"
+            multiple
+            (change)="onFileSelected($event)"
+          />
+
+          <p class="small mb-0 mt-2">
+            <b>Note :</b> Seuls les formats JPG, JPEG et PNG sont acceptés.
+            Dimensions recommandées : <b>1920px × 1080px</b>.
+          </p>
+
+          @if (selectedFilesNames.length) {
+            <p class="small text-muted mt-2 mb-0">
+              Fichiers sélectionnés :
+              {{ selectedFilesNames.join(', ') }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary mb-1 rounded-5 mt-3"
+        type="button"
+        (click)="onUploadImages()"
+        [disabled]="uploading || !selectedFiles.length"
+      >
+        @if (uploading) {
+          Téléversement...
+        } @else {
+          Changer
+        }
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #changePassword let-modal>
+  <profile-update-password />
+</ng-template>
+
+<div
+  class="modal fade"
+  id="changePassword"
+  tabindex="-1"
+  aria-labelledby="changePasswordLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content"></div>
+  </div>
+</div>

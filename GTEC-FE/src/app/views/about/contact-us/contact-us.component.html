@@ -1,0 +1,30 @@
+<app-menu
+  navClassName="container"
+  menuClassName="mx-auto"
+  [showsignin]="showsignin"
+  [showCart]="true"
+  [showLanguage]="true"
+  [showThemeSwitcher]="true"
+/>
+
+<main>
+  <!-- =======================
+  Page Banner START -->
+  <contact-us-banner />
+  <!-- =======================
+  Page Banner END -->
+
+  <!-- =======================
+  Image and contact form START -->
+  <contact-form />
+  <!-- =======================
+  Image and contact form END -->
+
+  <!-- =======================
+  Map START -->
+  <contact-us-map />
+  <!-- =======================
+  Map END -->
+</main>
+
+<app-footer className="bg-light" />

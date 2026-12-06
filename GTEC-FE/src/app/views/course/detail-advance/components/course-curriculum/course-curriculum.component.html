@@ -1,0 +1,195 @@
+<!-- <div class="card border rounded-3">
+  <div class="card-header border-bottom">
+    <h3 class="mb-0">Programme du cours</h3>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-5">
+      @for (item of curriculumList; track $index) {
+        @if ($index < 3) {
+          <div class="col-12">
+            <ng-container
+              *ngTemplateOutlet="templateOutelet; context: { item: item }"
+            ></ng-container>
+          </div>
+        } @else {
+          <div
+            #collapse="ngbCollapse"
+            [(ngbCollapse)]="isCollapsed"
+            class="collapse mt-0"
+            id="collapseCourse"
+          >
+            <div class="col-12 mt-5">
+              <ng-container
+                *ngTemplateOutlet="templateOutelet; context: { item: item }"
+              ></ng-container>
+            </div>
+          </div>
+        }
+      }
+
+      <a
+        class="mb-0 mt-4 btn-more d-flex align-items-center justify-content-center"
+        (click)="isCollapsed = !isCollapsed"
+        role="button"
+        [attr.aria-expanded]="!isCollapsed"
+        aria-controls="collapseCourse"
+      >
+        Voir
+        <span class="see-more mx-1">plus</span
+        ><span class="see-less mx-1">moins</span> video<i
+          class="fas fa-angle-down ms-2"
+        ></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+<ng-template #templateOutelet let-item="item">
+  <h5 class="mb-4">{{ item.title }} ({{ item.lectures.length }} lectures)</h5>
+  @for (lecture of item.lectures; track lecture; let last = $last) {
+    <div class="d-sm-flex justify-content-sm-between align-items-center">
+      <div class="d-flex">
+        <a
+          href="javascript:void(0);"
+          class="btn btn-round mb-0 rounded-5"
+          [ngClass]="
+            lecture.type == 'premium'
+              ? 'btn-light flex-shrink-0'
+              : 'btn-danger-soft'
+          "
+          ><i
+            [ngClass]="
+              lecture.type == 'premium' ? 'bi bi-lock-fill' : 'fas fa-play'
+            "
+          ></i
+        ></a>
+        <div class="ms-2 ms-sm-3 mt-1 mt-sm-0">
+          <h6 class="mb-0">{{ lecture.title }}</h6>
+          <p class="mb-2 mb-sm-0 small">{{ lecture.duration }}</p>
+        </div>
+      </div>
+      @if (lecture.type == 'premium') {
+        <a
+          href="javascript:void(0);"
+          class="btn btn-sm btn-orange mb-0 rounded-5"
+          >Prime</a
+        >
+      } @else {
+        <a
+          href="javascript:void(0);"
+          class="btn btn-sm btn-success mb-0 rounded-5"
+          >Commencer</a
+        >
+      }
+    </div>
+
+    @if (!last) {
+      <hr />
+    }
+  }
+</ng-template>
+ -->
+<div class="card border rounded-3">
+  <div class="card-header border-bottom">
+    <h3 class="mb-0">Programme du cours</h3>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-5">
+      @for (chapter of chapters; track chapter.id) {
+        @if (chapters!.indexOf(chapter) < 3) {
+          <div class="col-12">
+            <ng-container
+              *ngTemplateOutlet="
+                chapterTemplate;
+                context: { $implicit: chapter }
+              "
+            ></ng-container>
+          </div>
+        } @else {
+          <div
+            #collapse="ngbCollapse"
+            [(ngbCollapse)]="isCollapsed"
+            class="collapse mt-0"
+            id="collapseCourse"
+          >
+            <div class="col-12 mt-5">
+              <ng-container
+                *ngTemplateOutlet="
+                  chapterTemplate;
+                  context: { $implicit: chapter }
+                "
+              ></ng-container>
+            </div>
+          </div>
+        }
+      }
+
+      <!--   <a
+        class="mb-0 mt-4 btn-more d-flex align-items-center justify-content-center"
+        (click)="isCollapsed = !isCollapsed"
+        role="button"
+        [attr.aria-expanded]="!isCollapsed"
+        aria-controls="collapseCourse"
+      >
+        Voir
+        <span class="see-more mx-1">plus</span>
+        <span class="see-less mx-1">moins</span> video
+        <i class="fas fa-angle-down ms-2"></i>
+      </a> -->
+    </div>
+  </div>
+</div>
+
+<ng-template #chapterTemplate let-chapter>
+  <h5 class="mb-4">{{ chapter.name }} ({{ chapter.lessons.length }} leçons)</h5>
+
+  @for (lesson of chapter.lessons; track lesson.id; let last = $last) {
+    <div class="d-sm-flex justify-content-sm-between align-items-center mb-3">
+      <div class="d-flex">
+        <a
+          class="btn btn-round mb-0 rounded-5"
+          [ngClass]="access ? 'btn-success-soft' : 'btn-light flex-shrink-0'"
+        >
+          <i [ngClass]="access ? 'fas fa-play' : 'bi bi-lock-fill'"></i>
+        </a>
+
+        <div class="ms-2 ms-sm-3 mt-1 mt-sm-0">
+          <h6 class="mb-0">{{ lesson.title }}</h6>
+          <p class="mb-1 small text-muted">Durée : {{ lesson.duration }} min</p>
+          @if (lesson.media?.url) {
+            <p class="mb-0 small text-muted">
+              Média :
+              @if (lesson.media.type === 'video') {
+                🎥 Viséo
+              } @else if (lesson.media.type === 'link') {
+                🔗 Lien
+              }
+            </p>
+          }
+        </div>
+      </div>
+
+      <div>
+        @if (!access) {
+          <a
+            href="javascript:void(0);"
+            class="btn btn-sm btn-orange mb-0 rounded-5"
+            >Prime</a
+          >
+        } @else {
+          <a
+            [routerLink]="['/course/video-player', chapter.id, lesson.id]"
+            class="btn btn-sm btn-success mb-0 rounded-5"
+            >Commencer</a
+          >
+        }
+      </div>
+    </div>
+
+    @if (!last) {
+      <hr />
+    }
+  }
+</ng-template>

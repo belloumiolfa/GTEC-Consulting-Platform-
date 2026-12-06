@@ -1,0 +1,173 @@
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 position-relative mt-xl-0" id="fill-instructor-form">
+        <div class="card card-body shadow p-4">
+          <h3>Veuillez remplir ce formulaire</h3>
+
+          <app-request-form />
+        </div>
+      </div>
+
+      <div class="col-lg-7 z-index-9 mt-5 mt-xl-0">
+        <h3>Comment devenir formateur ?</h3>
+        <ul
+          ngbNav
+          #nav="ngbNav"
+          class="nav nav-pills nav-pill-soft my-4"
+          id="course-pills-tab"
+          role="tablist"
+        >
+          <li ngbNavItem class="nav-item me-2 me-lg-4" role="presentation">
+            <button
+              ngbNavLink
+              class="nav-link mb-2 mb-xl-0 rounded-5"
+              id="course-pills-tab-1"
+              data-bs-toggle="pill"
+              data-bs-target="#course-pills-1"
+              type="button"
+              role="tab"
+              aria-controls="course-pills-1"
+              aria-selected="true"
+            >
+              Devenir formateur
+            </button>
+            <ng-template ngbNavContent>
+              <h6>Become an Instructor</h6>
+              <p>
+                Devenir formateur, c’est partager son savoir et accompagner des
+                apprenants motivés. Ce rôle demande patience, pédagogie et
+                engagement, mais offre aussi beaucoup de satisfaction. Même face
+                aux défis, la passion et la bienveillance permettent de
+                surmonter les obstacles.
+              </p>
+              <p>
+                Chaque formateur joue un rôle clé dans la réussite de ses
+                étudiants, en apportant un enseignement de qualité et un soutien
+                personnalisé. C’est un métier où l’expérience et l’écoute
+                comptent autant que les connaissances.
+              </p>
+              <p>
+                Si vous souhaitez transmettre votre expertise, commencez dès
+                aujourd’hui en créant votre premier cours. Avec du temps et de
+                la persévérance, vous contribuerez à faire grandir une
+                communauté d’apprenants enthousiastes.
+              </p>
+            </ng-template>
+          </li>
+
+          <li ngbNavItem class="nav-item me-2 me-lg-4" role="presentation">
+            <button
+              ngbNavLink
+              class="nav-link mb-2 mb-xl-0 rounded-5"
+              id="course-pills-tab-2"
+              data-bs-toggle="pill"
+              data-bs-target="#course-pills-2"
+              type="button"
+              role="tab"
+              aria-controls="course-pills-2"
+              aria-selected="false"
+            >
+              Le rôle du formateur
+            </button>
+            <ng-template ngbNavContent>
+              <h6>Le rôle du formateur</h6>
+              <p>
+                Le formateur joue un rôle stratégique dans la réussite des
+                projets de formation technique. Il est responsable de la
+                transmission claire et structurée des compétences, tout en
+                adaptant son discours selon le niveau des participants. Grâce à
+                sa pédagogie et son expérience, il transforme un contenu
+                complexe en savoirs opérationnels. Il sait quand simplifier,
+                quand approfondir, et comment illustrer chaque concept par des
+                cas concrets.
+              </p>
+              <p>
+                Son objectif est d’assurer non seulement la compréhension, mais
+                aussi l’autonomie des apprenants. Il suit l’évolution de chaque
+                participant, propose des ajustements si besoin, et reste à
+                l’écoute des difficultés. Il devient ainsi un lien entre la
+                théorie et la pratique, entre les besoins de l’entreprise et la
+                montée en compétence réelle. Il est aussi garant du bon
+                déroulement de la formation dans le respect des objectifs fixés.
+                À travers ce rôle, il incarne l’esprit d’engagement, de rigueur
+                et de transmission qui caractérise notre approche chez GTEC
+                Consulting.
+              </p>
+
+              <ul class="list-group list-group-borderless mb-3">
+                <li class="list-group-item">
+                  <i class="fas fa-check-circle text-success me-2"></i>Le
+                  formateur s’assure que chaque apprenant progresse à son rythme
+                  tout en atteignant les objectifs fixés.
+                </li>
+                <li class="list-group-item d-flex">
+                  <i class="fas fa-check-circle text-success me-2 mt-1"></i>
+                  Grâce à son expertise métier, il adapte les méthodes
+                  pédagogiques aux besoins concrets des entreprises.
+                </li>
+                <li class="list-group-item">
+                  <i class="fas fa-check-circle text-success me-2"></i>Il
+                  garantit un cadre d’apprentissage professionnel, sécurisé et
+                  centré sur la performance.
+                </li>
+              </ul>
+            </ng-template>
+          </li>
+
+          <li ngbNavItem class="nav-item me-2 me-lg-4" role="presentation">
+            <button
+              ngbNavLink
+              class="nav-link mb-2 mb-xl-0 rounded-5"
+              id="course-pills-tab-3"
+              data-bs-toggle="pill"
+              data-bs-target="#course-pills-3"
+              type="button"
+              role="tab"
+              aria-controls="course-pills-3"
+              aria-selected="false"
+            >
+              Commencer avec un cours
+            </button>
+            <ng-template ngbNavContent>
+              <h6>Commencer avec un cours</h6>
+              <p>
+                Accéder à une formation, c’est bien plus qu’une simple
+                inscription : c’est s’engager dans un parcours structuré, conçu
+                pour transmettre une expertise réelle. Chez GTEC Consulting,
+                chaque cours est pensé pour répondre aux besoins spécifiques des
+                apprenants, avec une pédagogie claire, progressive et efficace.
+                <img
+                  src="assets/images/element/instructor-course.svg"
+                  class="rounded float-start me-3 h-200px my-3"
+                  alt="..."
+                />
+                Les modules sont organisés pour favoriser la compréhension,
+                l’autonomie et l’application concrète des compétences. Nos
+                formateurs accompagnent activement les participants, corrigent
+                les difficultés rencontrées, et encouragent une progression
+                personnalisée. Chaque session est une opportunité
+                d’apprentissage riche, animée par des professionnels
+                expérimentés.<br />
+                <u>
+                  La formation n’est pas qu’un transfert de connaissances :
+                  c’est une expérience humaine, faite de partages,
+                  d’adaptations, de retours, et d’ajustements. Elle demande de
+                  l’effort, mais offre de vraies récompenses :
+                </u>
+                confiance en soi, montée en compétence, et ouverture vers de
+                nouvelles opportunités professionnelles.
+              </p>
+            </ng-template>
+          </li>
+        </ul>
+
+        <div
+          [ngbNavOutlet]="nav"
+          class="tab-content"
+          id="pills-tabContent"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

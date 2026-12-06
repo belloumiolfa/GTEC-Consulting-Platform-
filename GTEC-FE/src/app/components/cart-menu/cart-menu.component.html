@@ -1,0 +1,112 @@
+<div ngbDropdown>
+  <a
+    ngbDropdownToggle
+    class="{{ btnClass }} mb-0 arrow-none"
+    href="javascript:void(0);"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    data-bs-auto-close="outside"
+  >
+    <i [class]="icon"></i>
+  </a>
+
+  <span
+    *ngIf="(cartCounter$ | async)! > 0"
+    class="position-absolute top-0 start-100 translate-middle badge rounded-circle {{
+      badgeClass
+    }}"
+    >{{ (cartCounter$ | async)! }}
+    <!--     <span class="visually-hidden">unread messages</span>
+ -->
+  </span>
+
+  <div
+    ngbDropdownMenu
+    class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
+  >
+    <div class="card bg-transparent">
+      <div class="card-header bg-transparent border-bottom py-4">
+        <h5 class="m-0">Articles du panier</h5>
+      </div>
+      <div class="card-body p-0">
+        <ng-container *ngIf="fullCartItems$ | async as items">
+          <ng-container *ngIf="items.length > 0; else emptyCart">
+            <ng-container *ngFor="let item of items; let last = last">
+              <div class="row p-3 g-2 align-items-center">
+                <div class="col-3">
+                  <img
+                    class="rounded-2"
+                    [src]="getUrl(item)"
+                    alt="avatar"
+                    width="48"
+                    height="48"
+                    style="object-fit: cover"
+                  />
+                </div>
+
+                <div class="col-9">
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <h6 class="m-0 fw-semibold">
+                      {{ item.course?.courseData?.title }}
+                    </h6>
+
+                    <h6 class="m-0 fw-semibold">
+                      €{{ item.course?.courseData?.price }}
+                    </h6>
+                    <button
+                      type="button"
+                      class="btn btn-link p-0 small text-danger"
+                      (click)="onDelete(item.id)"
+                      [disabled]="deletingIds.has(item.id)"
+                      aria-label="Supprimer"
+                    >
+                      <i class="bi bi-x-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <hr *ngIf="!last" class="m-0" />
+            </ng-container>
+          </ng-container>
+        </ng-container>
+
+        <ng-template #emptyCart>
+          <div class="p-4 text-center text-muted">
+            <i class="bi bi-cart-x fs-2 mb-2"></i>
+            <p class="mb-0">Votre panier est vide</p>
+          </div>
+        </ng-template>
+      </div>
+      <ng-container *ngIf="fullCartItems$ | async as items">
+        <div
+          class="card-footer bg-transparent border-top py-3 position-relative"
+        >
+          <ng-container *ngIf="items.length > 0; else singleButton">
+            <div class="d-flex w-100 align-items-center">
+              <a [routerLink]="'/cart'" class="btn btn-sm btn-light mb-0"
+                >Voir Panier</a
+              >
+              <app-command-button
+                [fullCartItems]="fullCartItems$ | async"
+                [buttonClass]="'btn btn-sm btn-success mb-0 ms-auto'"
+                [text]="'Paiement'"
+              ></app-command-button>
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+
+      <ng-template #singleButton>
+        <a
+          [routerLink]="'/course/all/null'"
+          class="btn btn-sm btn-primary mb-0 w-100"
+          >Continuer vos achats</a
+        >
+      </ng-template>
+    </div>
+  </div>
+</div>

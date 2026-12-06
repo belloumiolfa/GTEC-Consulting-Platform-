@@ -1,0 +1,87 @@
+/* .card-category .card-bg {
+  background-color: var(--card-bg, var(--bs-body));
+  transition: background-color 0.25s ease;
+}
+.card-category:hover .card-bg {
+  background-color: var(--card-bg-hover, var(--bs-body-bg-subtle));
+}
+
+.icon-mask {
+  display: block;
+  width: 40%;
+  height: 40%;
+  background-color: var(--icon, #fff);
+  -webkit-mask: var(--icon-src) no-repeat center / contain;
+  mask: var(--icon-src) no-repeat center / contain;
+
+  transform-origin: center center;
+  transform: scale(1);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+  will-change: transform;
+}
+
+.card-category:hover .icon-mask {
+  background-color: var(--icon-hover, #ff0000);
+  transform: scale(1.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-mask {
+    transition: none;
+  }
+}
+ */
+
+/* Card border: black by default, red on hover */
+.card-category {
+  border: 2px solid #000;
+  transition: border-color 0.25s ease;
+}
+.card-category:hover,
+.card-category:focus-within {
+  border-color: #ff0000;
+}
+
+/* Remove gray background “degradation” on hover */
+.card-category .card-bg {
+  background-color: transparent; /* no base wash */
+  transition: none; /* no bg transition */
+}
+.card-category:hover .card-bg {
+  background-color: transparent; /* stays transparent on hover */
+}
+
+/* dynamic SVG/PNG as mask via --icon-src */
+.icon-mask {
+  display: block;
+  width: 35%;
+  height: 35%;
+  background-color: var(--icon, #fff);
+  -webkit-mask: var(--icon-src) no-repeat center / contain;
+  mask: var(--icon-src) no-repeat center / contain;
+
+  transform-origin: center center;
+  transform: scale(1);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+  will-change: transform;
+}
+
+.card-category:hover .icon-mask,
+.card-category:focus-within .icon-mask {
+  background-color: var(--icon-hover, #ff0000);
+  transform: scale(1.3);
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .icon-mask {
+    transition: none;
+  }
+  .card-category {
+    transition: none;
+  }
+}

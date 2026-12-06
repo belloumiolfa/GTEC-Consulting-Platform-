@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 64 64">
+  <!-- Generator: Adobe Illustrator 29.5.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 137)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #231f20;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect class="st0" x="3.08" y="17.73" width="57.84" height="25.4" rx="3.78" ry="3.78"/>
+    <path class="st0" d="M17.35,33.79v.87h-4.88v-.87c0-.87-.71-1.58-1.58-1.58h-1.97v-6.01h11.98v6.01h-1.97c-.87,0-1.58.71-1.58,1.58Z"/>
+    <path class="st0" d="M34.44,33.79v.87h-4.88v-.87c0-.87-.71-1.58-1.58-1.58h-1.97v-6.01h11.98v6.01h-1.97c-.87,0-1.58.71-1.58,1.58Z"/>
+    <path class="st0" d="M51.53,33.79v.87h-4.88v-.87c0-.87-.71-1.58-1.58-1.58h-1.97v-6.01h11.98v6.01h-1.97c-.87,0-1.58.71-1.58,1.58Z"/>
+  </g>
+  <path class="st0" d="M27.2,13.33c2.65-2.65,6.94-2.65,9.59,0"/>
+  <path class="st0" d="M22.34,11.34c5.33-5.33,13.98-5.33,19.31,0"/>
+  <path class="st0" d="M16.49,9.34C25.06.77,38.94.77,47.51,9.34"/>
+  <line class="st0" x1="32" y1="52.74" x2="32" y2="43.14"/>
+  <line class="st0" x1="54.43" y1="56.92" x2="36.17" y2="56.92"/>
+  <line class="st0" x1="27.83" y1="56.92" x2="8.92" y2="56.92"/>
+  <circle class="st0" cx="32" cy="56.91" r="4.17"/>
+</svg>

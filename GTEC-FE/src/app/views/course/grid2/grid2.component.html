@@ -1,0 +1,30 @@
+<app-menu
+  navClassName="container"
+  menuClassName="mx-auto"
+  [showsignin]="showsignin"
+  [showCart]="true"
+  [showLanguage]="true"
+  [showThemeSwitcher]="true"
+/>
+
+<main>
+  <!-- =======================
+  Page Banner START -->
+  <grid2-banner />
+  <!-- =======================
+  Page Banner END -->
+
+  <!-- =======================
+  Page content START -->
+  <app-courses></app-courses>
+  <!-- =======================
+  Page content END -->
+
+  <!-- =======================
+  Newsletter START -->
+  <grid2-news-letter />
+  <!-- =======================
+  Newsletter END -->
+</main>
+
+<app-footer className="bg-light" />

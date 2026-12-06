@@ -1,0 +1,57 @@
+<div class="modal-header bg-dark">
+  <h5 class="modal-title text-white" id="appDetaillabel">
+    Attribuer un instructeur
+  </h5>
+  <button
+    type="button"
+    class="btn btn-sm btn-light mb-0 ms-auto rounded-5"
+    (click)="activeModal.dismiss()"
+  >
+    <i class="bi bi-x-lg"></i>
+  </button>
+</div>
+
+<div class="modal-body p-5">
+  <div
+    class="card-header border-bottom d-flex align-items-sm-center justify-content-between"
+    [ngClass]="selectedInstructorId === item.id ? 'bg-light' : 'bg-transparent'"
+    *ngFor="let item of instructors$ | async"
+    (click)="onSelect(item)"
+  >
+    <div class="d-sm-flex align-items-center mb-2 mt-2">
+      <div class="avatar avatar-md flex-shrink-0">
+        <img
+          class="avatar-img rounded-circle"
+          [src]="
+            item?.photo ? basicUrl + item.photo : 'assets/images/avatar/13.png'
+          "
+          alt="avatar"
+        />
+      </div>
+      <div class="ms-0 ms-sm-2 mt-2 mt-sm-0">
+        <h5 class="mb-0">
+          <!-- [routerLink]="'/admin/instructor/detail/' + item.id" -->
+          <a>{{ item?.firstName }} {{ item?.lastName }}</a>
+        </h5>
+        <p class="mb-0 small">{{ item?.profession }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-success-soft my-0 rounded-5"
+    (click)="onSave()"
+  >
+    Selectionner
+  </button>
+  <button
+    type="button"
+    class="btn btn-danger-soft my-0 rounded-5"
+    (click)="activeModal.dismiss()"
+  >
+    Fermer
+  </button>
+</div>

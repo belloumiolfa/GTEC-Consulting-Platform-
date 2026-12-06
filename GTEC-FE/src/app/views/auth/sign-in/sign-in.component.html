@@ -1,0 +1,129 @@
+<div class="row my-5">
+  <div class="col-sm-10 col-xl-8 m-auto">
+    <span class="mb-0 fs-1" style="margin-bottom: 10px">
+      <app-logo-box />
+    </span>
+    <h1 class="fs-2">Connectez-vous à GTEC!</h1>
+    <p class="lead mb-4">
+      Ravi de vous revoir ! Veuillez vous connecter avec votre compte.
+    </p>
+
+    <form [formGroup]="signinForm" (ngSubmit)="onLogin($event)">
+      <div class="mb-4">
+        <label for="loginEmail" class="form-label">Adresse e-mail * </label>
+        <div class="input-group input-group-lg">
+          <span
+            class="input-group-text bg-light rounded-start border-0 text-secondary px-3"
+            ><i class="bi bi-envelope-fill"></i
+          ></span>
+          <input
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['email'].errors) ||
+                (error$ | async)?.['email'],
+            }"
+            class="form-control border-0 bg-light rounded-end ps-1"
+            placeholder="E-mail"
+            id="loginEmail"
+          />
+          <div
+            *ngIf="(error$ | async)?.['email']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['email'] }}
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="loginPassword" class="form-label">Mot de Passe * </label>
+        <div class="input-group input-group-lg">
+          <span
+            class="input-group-text bg-light rounded-start border-0 text-secondary px-3"
+            ><i class="fas fa-lock"></i
+          ></span>
+          <input
+            [type]="passwordType ? 'password' : 'text'"
+            formControlName="password"
+            autocomplete="current-password"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['password'].errors) ||
+                (error$ | async)?.['password'],
+            }"
+            class="form-control border-0 bg-light rounded-end ps-1"
+            placeholder="password"
+            id="loginPassword"
+          />
+          <div
+            *ngIf="(error$ | async)?.['password']"
+            class="invalid-feedback d-block"
+          >
+            {{ (error$ | async)?.['password'] }}
+          </div>
+        </div>
+        <div id="passwordHelpBlock" class="form-text">
+          Votre mot de passe doit contenir au moins 8 caractères
+        </div>
+      </div>
+
+      <div class="mb-4 d-flex justify-content-between">
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="exampleCheck1" />
+          <label class="form-check-label" for="exampleCheck1"
+            >Se souvenir de moi</label
+          >
+        </div>
+        <div class="text-primary-hover">
+          <a routerLink="/forgot-password" class="text-secondary">
+            <u>Mot de passe oublié ? </u>
+          </a>
+        </div>
+      </div>
+
+      <div class="align-items-center mt-0">
+        <div class="d-grid">
+          <button
+            class="btn btn-primary mb-0"
+            type="submit"
+            [disabled]="signinForm.invalid"
+          >
+            <ng-container *ngIf="loading$ | async; else loginText">
+              <span
+                class="spinner-border spinner-border-sm"
+                role="status"
+                aria-hidden="true"
+              ></span>
+            </ng-container>
+            <ng-template #loginText> Connexion </ng-template>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="row gy-3">
+      <div class="position-relative my-4">
+        <hr />
+        <p
+          class="small position-absolute top-50 start-50 translate-middle bg-body px-5"
+        >
+          Ou
+        </p>
+      </div>
+
+      <app-google-login />
+
+      <app-facebook-login />
+    </div>
+
+    <div class="mt-4 text-center">
+      <span
+        >Vous n’avez pas de compte ?
+        <a routerLink="/sign-up">Inscrivez-vous ici</a></span
+      >
+    </div>
+  </div>
+</div>

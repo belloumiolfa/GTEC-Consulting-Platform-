@@ -1,0 +1,50 @@
+<div class="card bg-transparent card-body pb-0 px-0 mt-2 mt-sm-0">
+  <div class="row d-sm-flex justify-sm-content-between mt-2 mt-md-0">
+    <div class="col-auto">
+      <div class="avatar avatar-xxl position-relative mt-n3">
+        <img
+          class="avatar-img rounded-circle"
+          [src]="
+            user?.photo
+              ? this.basicUrl + user?.photo
+              : 'assets/images/avatar/13.png'
+          "
+          alt="avatar"
+        />
+        <span
+          class="badge text-bg-success rounded-pill position-absolute top-50 start-100 translate-middle mt-4 mt-md-5 ms-n3 px-md-3"
+          >Bienvenu</span
+        >
+      </div>
+    </div>
+
+    <div class="col d-sm-flex justify-content-between align-items-center">
+      <div>
+        <h1 class="my-1 fs-4">{{ user?.firstName }} {{ user?.lastName }}</h1>
+        <ul class="list-inline mb-0">
+          <!--   <li class="list-inline-item me-3 mb-1 mb-sm-0">
+            <span class="h6">255</span>
+            <span class="text-body fw-light ms-1">points </span>
+          </li>
+          <li class="list-inline-item me-3 mb-1 mb-sm-0">
+            <span class="h6 ms-1">7</span>
+            <span class="text-body fw-light ms-1">cours complétés</span>
+          </li> -->
+          <li class="list-inline-item me-3 mb-1 mb-sm-0">
+            <span class="h6 ms-1">52</span>
+
+            <span class="text-body fw-light ms-1">{{ user?.email }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-2 mt-sm-0">
+        <a
+          routerLink="/student/course-list"
+          class="btn btn-outline-primary mb-0 rounded-5"
+          >Voir mes cours</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

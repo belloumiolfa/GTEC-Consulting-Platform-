@@ -1,0 +1,103 @@
+<a
+  *ngIf="isEditMode"
+  (click)="openModal(addLecture)"
+  class="btn btn-success-soft btn-round mb-0 ms-1"
+  ><i class="far fa-fw fa-edit"></i>
+</a>
+<a
+  *ngIf="isEditMode"
+  class="btn btn-danger-soft btn-round mb-0 ms-1"
+  placement="top"
+  ngbTooltip="Delete"
+  (click)="onDelete(chapterId)"
+>
+  <i class="bi bi-trash"></i
+></a>
+<a
+  *ngIf="!isEditMode"
+  class="btn btn-sm btn-secondary-soft mb-0 rounded-5"
+  (click)="openModal(addLecture)"
+  ><i class="bi bi-plus-circle me-2"></i>Ajouter un chapitre</a
+>
+
+<ng-template #addLecture let-modal>
+  <div class="modal-content">
+    <div class="modal-header bg-dark">
+      <h5 class="modal-title text-white" id="addLectureLabel">
+        Ajouter un chapitre
+      </h5>
+      <button type="button" class="btn mb-0 ms-auto" (click)="modal.dismiss()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <form
+      class="text-start g-3"
+      [formGroup]="chapterForm"
+      (ngSubmit)="onSaveChapter($event)"
+    >
+      <div class="modal-body row">
+        <div class="col-12">
+          <label class="form-label"
+            >Nom du chapitre <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Entrer Nom du chapitre"
+            formControlName="name"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['name'].errors) ||
+                (error$ | async)?.['name'],
+            }"
+          />
+        </div>
+        <div class="col-12 mt-3">
+          <label class="form-label">Descriptif du chapitre </label>
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder=""
+            spellcheck="false"
+            formControlName="description"
+            [ngClass]="{
+              'is-invalid':
+                (submitted && form['description'].errors) ||
+                (error$ | async)?.['description'],
+            }"
+          ></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-danger-soft my-0 rounded-5"
+          (click)="modal.dismiss()"
+        >
+          Fermer
+        </button>
+        <div class="align-items-center mt-0">
+          <div class="d-grid">
+            <button
+              class="btn btn-primary mb-0 rounded-5"
+              type="submit"
+              [disabled]="chapterForm.invalid"
+            >
+              <ng-container *ngIf="loading$ | async; else loginText">
+                <span
+                  class="spinner-border spinner-border-sm"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+              </ng-container>
+              <ng-template #loginText> Enregistrer la leçon </ng-template>
+            </button>
+          </div>
+        </div>
+        <!--   <button type="button" class="btn btn-success my-0 rounded-5">
+        Enregistrer la leçon
+      </button> -->
+      </div>
+    </form>
+  </div>
+</ng-template>

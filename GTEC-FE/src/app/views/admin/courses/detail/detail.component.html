@@ -1,0 +1,30 @@
+<div class="row mb-3">
+  <div class="col-12 d-sm-flex justify-content-between align-items-center">
+    <h1 class="h3 mb-2 mb-sm-0">Détails du cours</h1>
+    <a
+      [routerLink]="'/admin/course/create-course/' + course?.id"
+      class="btn btn-sm btn-primary mb-0 rounded-5"
+      >Modifier le cours</a
+    >
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-xxl-6">
+    <detail-course-info [course]="course" />
+  </div>
+
+  <div class="col-xxl-6">
+    <detail-charts />
+  </div>
+
+  <!--   
+  <div class="col-6">
+      <detail-student-review />  
+  </div> 
+  -->
+
+  <div class="col-12">
+    <list-card [courseId]="this.course?.id" />
+  </div>
+</div>

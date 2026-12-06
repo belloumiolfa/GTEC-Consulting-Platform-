@@ -1,0 +1,30 @@
+<app-menu
+  navClassName="container"
+  menuClassName="mx-auto"
+  [showsignin]="showsignin"
+  [showCart]="true"
+  [showLanguage]="true"
+  [showThemeSwitcher]="true"
+/>
+
+<main>
+  <!-- =======================
+  Page Banner START -->
+  <instructor-list-banner />
+  <!-- =======================
+  Page Banner END -->
+
+  <!-- =======================
+  Inner part START -->
+  <instructor-list-item [instructors]="instructors$ | async" />
+  <!-- =======================
+  Inner part END -->
+
+  <!-- =======================
+  Action box START -->
+  <instructor-list-action-box />
+  <!-- =======================
+  Action box END -->
+</main>
+
+<app-footer className="bg-light" />

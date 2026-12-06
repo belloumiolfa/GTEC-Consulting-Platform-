@@ -1,0 +1,70 @@
+<form [formGroup]="instructorForm" (ngSubmit)="onSave()">
+  <div class="row g-4">
+    <div class="col-xl-3">
+      <div class="col-lg-12 mb-3" style="margin-top: 20px">
+        <app-upload-photo
+          (photoChange)="onPhotoChange($event)"
+          [photo]="instructor$?.photo"
+        ></app-upload-photo>
+      </div>
+      <ul
+        ngbNav
+        #nav="ngbNav"
+        class="nav nav-pills nav-tabs-bg-dark flex-column"
+      >
+        <li ngbNavItem class="nav-item">
+          <a ngbNavLink class="nav-link" data-bs-toggle="tab">
+            <i class="fas fa-globe fa-fw me-2"></i>Informations Générales
+          </a>
+          <ng-template ngbNavContent>
+            <app-general-information
+              [formGroup]="instructorForm"
+              [submitted]="submitted"
+              [error$]="error$"
+              (photoChange)="onPhotoChange($event)"
+              [photo]="instructor$?.photo"
+            >
+            </app-general-information>
+          </ng-template>
+        </li>
+
+        <li ngbNavItem class="nav-item">
+          <a ngbNavLink class="nav-link" data-bs-toggle="tab">
+            <i class="fas fa-cog fa-fw me-2"></i>Education
+          </a>
+          <ng-template ngbNavContent>
+            <app-education
+              [formGroup]="instructorForm"
+              [submitted]="submitted"
+              [error$]="error$"
+            >
+            </app-education>
+          </ng-template>
+        </li>
+
+        <li ngbNavItem class="nav-item">
+          <a ngbNavLink class="nav-link" data-bs-toggle="tab">
+            <i class="fas fa-sliders-h fa-fw me-2"></i>Experiences
+          </a>
+          <ng-template ngbNavContent>
+            <app-experience
+              [formGroup]="instructorForm"
+              [submitted]="submitted"
+              [error$]="error$"
+            >
+            </app-experience>
+          </ng-template>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-xl-9">
+      <div class="tab-content" [ngbNavOutlet]="nav"></div>
+      <div class="d-flex justify-content-end mt-4 gap-2">
+        <button type="submit" class="btn btn-primary mb-0 rounded-5">
+          Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

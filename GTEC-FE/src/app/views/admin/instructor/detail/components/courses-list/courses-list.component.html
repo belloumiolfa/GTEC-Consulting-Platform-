@@ -1,0 +1,108 @@
+<div class="card bg-transparent border h-100">
+  <div class="card-header bg-light border-bottom">
+    <h5 class="mb-0">Liste des cours</h5>
+  </div>
+
+  <div class="card-body pb-0">
+    <div class="table-responsive border-0">
+      <table class="table table-dark-gray align-middle p-4 mb-0 table-hover">
+        <thead>
+          <tr>
+            <th scope="col" class="border-0 rounded-start">Cours</th>
+            <th scope="col" class="border-0">Date d’ajout</th>
+            <th scope="col" class="border-0">Niveau</th>
+            <th scope="col" class="border-0">Catégorie</th>
+            <th scope="col" class="border-0 rounded-end">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of courses$; track $index) {
+            <tr>
+              <td class="d-flex align-items-center position-relative">
+                <div class="w-60px">
+                  <img
+                    *ngIf="courseImageUrl(item); else defaultImage"
+                    [src]="courseImageUrl(item)"
+                    class="rounded"
+                    alt="{{ item?.courseData?.title }}"
+                  />
+                  <ng-template #defaultImage>
+                    <img
+                      src="assets/images/courses/4by3/01.jpg"
+                      class="rounded"
+                      alt="default course image"
+                    />
+                  </ng-template>
+                </div>
+                <h6 class="table-responsive-title mb-0 ms-2">
+                  <a
+                    [routerLink]="'/admin/course/detail/' + item.id"
+                    class="stretched-link"
+                    >{{ item.courseData?.title }}</a
+                  >
+                </h6>
+              </td>
+
+              <td>{{ item?.createdAt | date: 'dd/MM/yyyy' }}</td>
+
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'text-bg-primary': item?.courseData?.level === 'Beginner',
+                    'text-bg-purple':
+                      item?.courseData?.level === 'Intermediate',
+                    'text-bg-orange': item?.courseData?.level === 'All level',
+                    'text-bg-secondary':
+                      item?.courseData?.level !== 'Beginner' &&
+                      item?.courseData?.level !== 'Intermediate' &&
+                      item?.courseData?.level !== 'All level',
+                  }"
+                >
+                  {{ item?.courseData?.level }}
+                </span>
+              </td>
+              <td>
+                <span class="badge bg-info bg-opacity-15 text-info">
+                  {{ item.courseData?.category }}
+                </span>
+              </td>
+              <td>
+                <a
+                  [routerLink]="'/course/detail-adv/' + item.id"
+                  class="btn btn-sm btn-info-soft mb-0 rounded-5"
+                  >Voir</a
+                >
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!--  <div class="card-footer bg-transparent">
+    <div class="d-sm-flex justify-content-sm-between align-items-sm-center">
+      <p class="mb-0 text-center text-sm-start">
+        Affichage de 1 à 8 sur 20 entrées
+      </p>
+
+      <nav class="d-flex justify-content-center mb-0" aria-label="navigation">
+        <ngb-pagination
+          [collectionSize]="30"
+          [page]="2"
+          size="sm"
+          class="pagination pagination-sm pagination-primary-soft d-inline-block d-md-flex rounded mb-0"
+        >
+          <ng-template ngbPaginationPrevious
+            ><i class="fas fa-angle-left"></i>
+          </ng-template>
+          <ng-template ngbPaginationNext
+            ><i class="fas fa-angle-right"></i>
+          </ng-template>
+        </ngb-pagination>
+      </nav>
+    </div>
+  </div> -->
+</div>

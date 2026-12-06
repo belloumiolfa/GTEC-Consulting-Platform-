@@ -1,0 +1,100 @@
+<section class="pt-0">
+  <div class="row">
+    <div class="col-12">
+      <div
+        class="tiny-slider arrow-round arrow-blur arrow-hover rounded-4 overflow-hidden"
+      >
+        <ng-tiny-slider
+          class="tiny-slider-inner"
+          [config]="sliderConfig"
+          *ngIf="images?.length"
+        >
+          @for (img of images; track img) {
+            <div
+              class="card overflow-hidden h-700px h-sm-600px h-lg-700px text-center rounded-0 position-relative"
+              [style.background-image]="'url(' + img + ')'"
+              style="background-position: center; background-size: cover"
+            >
+              <!-- overlay + content -->
+            </div>
+          }
+        </ng-tiny-slider>
+        <!-- Dark overlay -->
+        <div class="bg-overlay bg-dark opacity-5"></div>
+
+        <!-- SVG wave -->
+        <figure
+          class="position-absolute bottom-0 left-0 w-100 d-md-block mb-n3 z-index-9"
+        >
+          <svg
+            class="fill-body"
+            width="100%"
+            height="150"
+            viewBox="0 0 500 150"
+            preserveAspectRatio="none"
+          >
+            <path d="M0,150 L0,40 Q250,150 500,40 L580,150 Z"></path>
+          </svg>
+        </figure>
+
+        <div class="card-img-overlay d-flex align-items-center p-2 p-sm-4">
+          <div class="container z-index-9 position-relative">
+            <figure class="position-absolute bottom-0 end-0 z-index-9 ms-5">
+              <svg width="23px" height="23px">
+                <path
+                  class="fill-primary"
+                  d="M23.003,11.501 C23.003,17.854 17.853,23.003 11.501,23.003 C5.149,23.003 -0.001,17.854 -0.001,11.501 C-0.001,5.149 5.149,-0.000 11.501,-0.000 C17.853,-0.000 23.003,5.149 23.003,11.501 Z"
+                ></path>
+              </svg>
+            </figure>
+
+            <div class="row align-items-center text-center text-sm-start">
+              <div
+                class="col-sm-10 col-lg-8 col-xl-6 all-text-white my-5 mt-md-0"
+              >
+                <div class="my-5 py-0 py-md-5">
+                  <h1 class="text-white display-5">
+                    Commencez à apprendre avec
+                    <span class="text-primary">les meilleurs</span>
+                  </h1>
+
+                  <p class="text-white">
+                    Des formations concrètes, accessibles, et pensées pour votre
+                    évolution
+                  </p>
+
+                  <div class="d-sm-flex align-items-center mt-4">
+                    <a
+                      href="/sign-in"
+                      class="btn btn-primary rounded-5 me-2 mb-4 mb-sm-0"
+                      >Commencer</a
+                    >
+
+                    <lightgallery
+                      [settings]="settings"
+                      class="d-flex align-items-center justify-content-center py-2 ms-0 ms-sm-4"
+                    >
+                      <a
+                        data-glightbox
+                        data-gallery="office-tour"
+                        href="https://youtu.be/9tusoKSh0AU"
+                        class="btn btn-round btn-white-shadow text-danger me-7 mb-0 overflow-visible"
+                      >
+                        <i class="fas fa-play"></i>
+                        <h6
+                          class="mb-0 ms-3 text-white fw-normal position-absolute start-100 top-50 translate-middle-y"
+                        >
+                          Voir video
+                        </h6>
+                      </a>
+                    </lightgallery>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

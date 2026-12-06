@@ -1,0 +1,367 @@
+<header
+  class="navbar-light navbar-sticky header-static"
+  [class.navbar-sticky-on]="scrollY >= 300"
+>
+  <nav class="navbar navbar-expand-xl">
+    <div [class]="navClassName" style="padding: 0px">
+      <!-- left side: toggler + logo -->
+      <div class="d-flex align-items-center me-auto">
+        <!-- Udemy-like small rounded toggler for mobile: keeps collapse behavior -->
+        <button
+          class="navbar-toggler d-inline-flex align-items-center justify-content-center me-2 d-xl-none btn btn-light border rounded-3 p-2"
+          type="button"
+          (click)="collapse.toggle()"
+          data-bs-toggle="collapse"
+          [attr.aria-expanded]="!isCollapsed"
+          aria-label="Toggle navigation"
+        >
+          <!-- Use Bootstrap Icons (bi) if available. Fallback to three-bar animation if not. -->
+          <i class="bi bi-list fs-5" aria-hidden="true"></i>
+          <span class="visually-hidden">Toggle navigation</span>
+        </button>
+
+        <app-logo-box />
+      </div>
+
+      <!-- Mobile collapsed panel: full-width dropdown under header (visible on < xl) -->
+      <div
+        #collapse="ngbCollapse"
+        [(ngbCollapse)]="isCollapsed"
+        class="d-xl-none position-absolute top-100 start-0 w-100 bg-white shadow p-3"
+        style="z-index: 1050"
+        id="navbarCollapseMobile"
+      >
+        @if (showCategory) {
+          <app-category-menu ClassName="mb-3" />
+        }
+
+        <!-- Render menu vertically for mobile inside the panel -->
+        <app-horizontal-menu
+          [showIcon]="showIcon"
+          [menuClassName]="menuClassName + ' flex-column'"
+          [showContact]="showContact"
+          [showExtraPages]="showExtraPages"
+          [showMegaMenu]="showMegaMenu"
+        />
+      </div>
+
+      <!-- Desktop collapse (normal navbar behavior) -->
+      <div
+        class="navbar-collapse collapse d-none d-xl-flex"
+        [ngClass]="{ 'w-80': fullWidth }"
+        id="navbarCollapse"
+      >
+        @if (showCategory) {
+          <app-category-menu ClassName="me-auto" />
+        }
+
+        <app-horizontal-menu
+          [showIcon]="showIcon"
+          [menuClassName]="menuClassName"
+          [showContact]="showContact"
+          [showExtraPages]="showExtraPages"
+          [showMegaMenu]="showMegaMenu"
+        />
+      </div>
+
+      @if (showNotification) {
+        <li class="nav-item dropdown d-none d-sm-block me-3">
+          <app-notification />
+        </li>
+      }
+      <div class="d-flex align-items-center justify-content-end">
+        @if (SearchIcon) {
+          <div ngbDropdown class="dropdown me-2">
+            <a
+              ngbDropdownToggle
+              class="nav-link arrow-none"
+              role="button"
+              id="navSearch"
+              aria-expanded="true"
+            >
+              <img
+                src="assets/images/icons/search_outline.svg"
+                alt="search"
+                width="23"
+                height="23"
+                class="fs-4 search-icon"
+              />
+            </a>
+
+            <div
+              ngbDropdownMenu
+              class="dropdown-menu dropdown-menu-end shadow rounded p-2"
+              aria-labelledby="navSearch"
+              data-bs-popper="none"
+            >
+              <form class="input-group">
+                <input
+                  class="form-control border-primary"
+                  type="search"
+                  placeholder="Chercher..."
+                  aria-label="Search"
+                />
+                <button class="btn btn-primary m-0" type="submit">
+                  Chercher
+                </button>
+              </form>
+            </div>
+          </div>
+        }
+        @if (SearchWithText) {
+          <div
+            class="nav my-0 d-none d-xl-flex px-4 flex-nowrap align-items-center"
+          >
+            <div class="nav-item w-100">
+              <form class="position-relative">
+                <input
+                  class="form-control pe-5 bg-transparent"
+                  type="search"
+                  placeholder="Chercher"
+                  aria-label="Search"
+                />
+                <button
+                  class="bg-transparent p-2 position-absolute top-50 end-0 translate-middle-y border-0 text-primary-hover text-reset"
+                  type="submit"
+                >
+                  <i class="fas fa-search fs-6"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        }
+
+        @if (canShowCartIcon) {
+          <div class="dropdown p-0">
+            <app-cart-menu
+              btnClass="btn btn-round"
+              icon="assets/images/icons/cart_outline.svg"
+              badgeClass="bg-dark mt-xl-2 ms-n1"
+            />
+          </div>
+        }
+
+        <div
+          ngbDropdown
+          #userDrop="ngbDropdown"
+          (mouseenter)="userDrop.open()"
+          (mouseleave)="userDrop.close()"
+          class="dropdown d-inline-block ms-2 mt-2 ms-lg-0"
+        >
+          @if (showsignin) {
+            <a
+              ngbDropdownToggle
+              class="btn rounded-circle d-flex align-items-center justify-content-center arrow-none"
+              style="width: 43px; height: 43px; padding: 0"
+              href="javascript:void(0);"
+              aria-label="Compte utilisateur"
+            >
+              <img
+                src="assets/images/icons/user_outline.svg"
+                alt="user"
+                width="29"
+                height="29"
+              />
+            </a>
+
+            <div
+              ngbDropdownMenu
+              class="dropdown-menu dropdown-menu-end shadow p-4 custom-card"
+            >
+              <p class="text-center fw-semibold mb-4 fs-6">
+                Rejoignez notre communauté<br />
+                pour développer vos connaissances
+              </p>
+
+              <div class="d-flex flex-column gap-3">
+                <!-- Particulier -->
+                <a
+                  class="d-flex align-items-center gap-3 choice-item"
+                  href="javascript:void(0);"
+                >
+                  <i class="bi bi-person-lines-fill fs-4 text-secondary"></i>
+                  <span class="fs-5 fw-semibold">Particulier</span>
+                </a>
+
+                <!-- Entreprise -->
+                <a
+                  class="d-flex align-items-center gap-3 choice-item"
+                  href="javascript:void(0);"
+                >
+                  <i class="bi bi-building fs-4 text-secondary"></i>
+                  <span class="fs-5 fw-semibold">Entreprise</span>
+                </a>
+              </div>
+
+              <div class="mt-4 text-center">
+                <a
+                  [routerLink]="'/sign-in'"
+                  class="btn btn-dark rounded-pill px-4 py-2 fw-semibold"
+                >
+                  S'inscrire / S'identifier
+                </a>
+              </div>
+            </div>
+          } @else {
+            <app-profile-menu />
+          }
+        </div>
+
+        <!-- Langue dropdown au hover -->
+        <div
+          ngbDropdown
+          #langDrop="ngbDropdown"
+          (mouseenter)="langDrop.open()"
+          (mouseleave)="langDrop.close()"
+          class="dropdown d-inline-block mt-2"
+        >
+          <!-- Bouton globe -->
+          <a
+            ngbDropdownToggle
+            class="btn rounded-circle p-2 d-inline-flex align-self-center align-items-center justify-content-center me-3 arrow-none"
+            aria-label="Langue"
+            style="padding: 0"
+            href="javascript:void(0);"
+          >
+            <img
+              src="assets/images/icons/globe_outline.svg"
+              alt="globe"
+              width="27"
+              height="27"
+            />
+          </a>
+
+          <!-- Menu langues -->
+          <div ngbDropdownMenu class="dropdown-menu-end">
+            <h6 class="dropdown-header mb-1">Langue</h6>
+            <button ngbDropdownItem>Français</button>
+            <button ngbDropdownItem>English</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div
+  id="sticky-space"
+  [style.height]="scrollY >= 300 ? stickyHeight + 'px' : '0px'"
+></div>
+
+/*********************************** cart menu ******************************/
+
+<div
+  ngbDropdown
+  #cartDrop="ngbDropdown"
+  (mouseenter)="cartDrop.open()"
+  (mouseleave)="cartDrop.close()"
+>
+  <a
+    ngbDropdownToggle
+    class="{{ btnClass }}   arrow-none"
+    href="javascript:void(0);"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+    data-bs-auto-close="outside"
+  >
+    <i [class]="icon"></i>
+  </a>
+
+  <span
+    *ngIf="(cartCounter$ | async)! > 0"
+    class="position-absolute top-0 start-100 translate-middle badge rounded-circle {{
+      badgeClass
+    }}"
+  >
+    {{ cartCounter$ | async }}
+    <span class="visually-hidden">unread messages</span>
+  </span>
+
+  <div
+    ngbDropdownMenu
+    class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0"
+  >
+    <div class="card bg-transparent">
+      <div class="card-header bg-transparent border-bottom py-4">
+        <h5 class="m-0">Articles du panier</h5>
+      </div>
+      <div class="card-body p-0">
+        <ng-container *ngIf="fullCartItems$ | async as items">
+          <ng-container *ngIf="items.length > 0; else emptyCart">
+            <ng-container *ngFor="let item of items; let last = last">
+              <div class="row p-3 g-2 align-items-center">
+                <div class="col-3">
+                  <img
+                    class="rounded-2"
+                    [src]="getUrl(item)"
+                    alt="avatar"
+                    width="48"
+                    height="48"
+                    style="object-fit: cover"
+                  />
+                </div>
+
+                <div class="col-9">
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <h6 class="m-0 fw-semibold">
+                      {{ item.course?.courseData?.title }}
+                    </h6>
+
+                    <h6 class="m-0 fw-semibold">
+                      €{{ item.course?.courseData?.price }}
+                    </h6>
+                    <button
+                      type="button"
+                      class="btn btn-link p-0 small text-danger"
+                      (click)="onDelete(item.id)"
+                      [disabled]="deletingIds.has(item.id)"
+                      aria-label="Supprimer"
+                    >
+                      <i class="bi bi-x-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <hr *ngIf="!last" class="m-0" />
+            </ng-container>
+          </ng-container>
+        </ng-container>
+
+        <ng-template #emptyCart>
+          <div class="p-4 text-center text-muted">
+            <i class="bi bi-cart-x fs-2 mb-2"></i>
+            <p class="mb-0">Votre panier est vide</p>
+          </div>
+        </ng-template>
+      </div>
+      <ng-container *ngIf="fullCartItems$ | async as items">
+        <div
+          class="card-footer bg-transparent border-top py-3 position-relative"
+        >
+          <ng-container *ngIf="items.length > 0; else singleButton">
+            <div class="d-flex w-100 align-items-center">
+              <a [routerLink]="'/cart'" class="btn btn-sm btn-light mb-0"
+                >Voir Panier</a
+              >
+              <a
+                href="javascript:void(0);"
+                class="btn btn-sm btn-success mb-0 ms-auto"
+                >Paiement</a
+              >
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+
+      <ng-template #singleButton>
+        <a [routerLink]="'/'" class="btn btn-sm btn-primary mb-0 w-100"
+          >Continuer vos achats</a
+        >
+      </ng-template>
+    </div>
+  </div>
+</div>
